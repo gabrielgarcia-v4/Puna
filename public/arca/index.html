@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d8232a">
+<title>ARCA · Controle de animais</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><img src="logo.png" alt="ARCA"><small>Controle de animais</small></div>
+  <a href="#config" class="topo-btn" aria-label="Configurações">⚙️</a>
+</header>
+<main id="view"></main>
+<nav class="menu" hidden>
+  <a href="#inicio" data-nav="inicio"><span>🏠</span>Início</a>
+  <a href="#animais" data-nav="animais"><span>📋</span>Animais</a>
+  <a href="#novo" data-nav="novo" class="menu-novo"><span>＋</span>Novo</a>
+  <a href="#relatorio" data-nav="relatorio"><span>📊</span>Relatório</a>
+</nav>
+<div id="modal"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
