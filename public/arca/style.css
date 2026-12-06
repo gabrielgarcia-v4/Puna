@@ -63,6 +63,30 @@ h2{font-size:17px;margin:22px 0 10px}
 .vitrine-info span{font-size:13px;color:var(--suave)}
 .vitrine-info .tag{align-self:flex-start;color:var(--verde)}
 @media (min-width:600px){.grade-vitrine{grid-template-columns:1fr 1fr 1fr}}
+/* clínica */
+.abas{display:flex;gap:6px;margin-bottom:14px}
+.abas button{flex:1;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:10px 4px;font-size:14px;cursor:pointer}
+.abas button.on{background:var(--verde);color:#fff;border-color:var(--verde);font-weight:700}
+.atend{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px 12px;margin-bottom:8px;text-decoration:none}
+.atend.cancelado{opacity:.5}
+.atend-hora{font-weight:800;font-size:15px;min-width:44px;padding-top:1px}
+.atend .info{flex:1;min-width:0}
+.atend .nome{font-weight:700}
+.atend .det{font-size:13px;color:var(--suave)}
+.atend-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.atend-valor{font-weight:700;white-space:nowrap}
+.tag.arca{background:var(--verde-claro);color:var(--verde)} .tag.pago{background:#e3f1e8;color:var(--ok)} .tag.pendente{background:#fff1d6;color:#8a6510}
+.tag.concluido{background:#e3f1e8;color:var(--ok)} .tag.cancelado{background:#eee;color:#666} .tag.rua{background:#f3ece0;color:#8a5a1c}
+.grade-fin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fin small{display:block;color:var(--suave);font-size:13px}
+.fin b{display:block;font-size:22px;margin:4px 0}
+.fin span{font-size:12px;color:var(--suave)}
+.fin.entra b{color:var(--ok)} .fin.sai b{color:var(--verde)}
+.resumo-clinica{display:flex;gap:6px;align-items:center;text-decoration:none}
+.resumo-clinica span{margin-left:auto;font-size:20px;color:var(--suave)}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;margin:4px 0 12px}
+.check input{width:22px;height:22px}
+.menu a{padding:4px 6px}
 /* formulário */
 .campo{margin-bottom:16px}
 .campo>label,.campo>.rot{display:block;font-weight:600;margin-bottom:6px;font-size:15px}

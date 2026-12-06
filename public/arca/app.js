@@ -48,6 +48,7 @@ async function carregar() {
   if (a.error) throw a.error;
   db.config = { base: c.data.base, dataBase: c.data.data_base };
   db.animais = a.data.map(doBanco);
+  await carregarClinica();
 }
 
 async function gravar(a) {
@@ -143,6 +144,7 @@ function telaInicio() {
     <div class="barra"><i style="width:${pct}%"></i></div>
     <div class="suave">${total} de cerca de ${meta} animais já têm ficha (${pct}%)${jaCad ? ` · ${jaCad} que já estavam no abrigo` : ''}</div>
   </div>
+  ${resumoClinicaHoje()}
   <h2>Últimos movimentos</h2>
   <div class="cartao">${ev.length ? ev.map(e => `
     <a class="evento" href="#animal/${e.a.id}">${fotoDe(e.a)}<div style="flex:1"><b>${esc(nomeDe(e.a))}</b><div class="suave">${fmt(e.data)}</div></div>
@@ -269,7 +271,8 @@ function telaAnimal(a) {
     </div>
     <button class="btn terra" data-lar>${a.situacao === 'lar_temp' ? 'Voltou para o abrigo' : 'Foi para lar temporário'}</button>`
     : `<button class="btn sec" data-desfaz>Desfazer saída (voltou ao abrigo)</button>`}
-  <a class="btn sec" href="#editar/${a.id}">✏️ Editar ficha</a>`;
+  <a class="btn sec" href="#editar/${a.id}">✏️ Editar ficha</a>
+  ${historicoClinica(a)}`;
 }
 
 function modalSaida(a, tipo) {
@@ -330,9 +333,12 @@ function render() {
   if (!pronto) return;
   const [rota, id] = (location.hash.slice(1) || 'inicio').split('/');
   const a = id && db.animais.find(x => x.id === id);
-  const telas = { inicio: telaInicio, animais: telaAnimais, novo: () => telaForm(), editar: () => telaForm(a), animal: () => telaAnimal(a), relatorio: telaRelatorio, config: telaConfig };
+  const telas = { inicio: telaInicio, animais: telaAnimais, novo: () => telaForm(), editar: () => telaForm(a), animal: () => telaAnimal(a), relatorio: telaRelatorio, config: telaConfig,
+    clinica: telaClinica, atend: () => telaAtend(db.atendimentos.find(x => x.id === id)), 'atend-novo': () => telaAtendForm(),
+    'atend-editar': () => telaAtendForm(db.atendimentos.find(x => x.id === id)) };
   $('#view').innerHTML = (telas[rota] || telaInicio)();
-  document.querySelectorAll('[data-nav]').forEach(n => n.classList.toggle('on', n.dataset.nav === rota));
+  document.querySelectorAll('[data-nav]').forEach(n => n.classList.toggle('on', n.dataset.nav === (rota.startsWith('atend') ? 'clinica' : rota)));
+  if (rota === 'atend-novo' || rota === 'atend-editar') ajustaAtend();
   if (rota === 'novo' || rota === 'editar') { desenhaFotos(); ajustaEntrada(); }
   window.scrollTo(0, 0);
 }
@@ -393,6 +399,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.id === 'login') return entrar(e.target);
+  if (e.target.id === 'form-atend') return;
   if (e.target.id === 'form-config') {
     const base = Math.max(0, parseInt($('#base').value) || 0), dataBase = db.config.dataBase;
     const { error } = await sb.from('config').update({ base }).eq('id', 1);
