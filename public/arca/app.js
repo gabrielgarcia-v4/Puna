@@ -62,6 +62,14 @@ async function gravar(a) {
   return salvo;
 }
 
+async function excluir(a) {
+  const { error } = await sb.from('animais').delete().eq('id', a.id);
+  if (error) throw error;
+  const caminhos = (a.fotos || []).map(u => u.split('/object/public/fotos/')[1]).filter(Boolean);
+  if (caminhos.length) await sb.storage.from('fotos').remove(caminhos); // se falhar, só sobra a foto solta
+  db.animais = db.animais.filter(x => x.id !== a.id);
+}
+
 async function enviaFoto(blob) {
   const caminho = `${new Date().toISOString().slice(0, 7)}/${uid()}.jpg`;
   const { error } = await sb.storage.from('fotos').upload(caminho, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
@@ -207,6 +215,8 @@ function telaForm(a) {
     </div>
     <button class="btn" type="submit">${novo ? 'Cadastrar animal' : 'Salvar alterações'}</button>
     <a class="btn sec" href="${novo ? '#inicio' : '#animal/' + a.id}">Cancelar</a>
+    ${novo ? '' : `<div class="zona-excluir"><p class="suave">Cadastrou por engano ou em duplicidade? Excluir apaga a ficha e as fotos, e o animal sai de todas as contas e relatórios. Para adoção ou óbito, use os botões da ficha.</p>
+    <button type="button" class="btn-excluir" data-exclui>🗑️ Excluir esta ficha</button></div>`}
   </form>`;
 }
 
@@ -335,6 +345,13 @@ document.addEventListener('click', e => {
   const a = db.animais.find(x => x.id === id);
 
   if (t.dataset.filtro) { const [g, v] = t.dataset.filtro.split(':'); filtro[g] = v; render(); }
+  else if (t.hasAttribute('data-exclui')) {
+    if (!confirm(`Excluir a ficha de ${nomeDe(a)}?
+
+Ela sai de todas as contas e relatórios e NÃO dá para desfazer.`)) return;
+    t.disabled = true; t.textContent = 'Excluindo...';
+    excluir(a).then(() => { location.hash = '#animais'; }).catch(e => { erro(e); t.disabled = false; t.textContent = '🗑️ Excluir esta ficha'; });
+  }
   else if (t.dataset.multi) { const [g, v] = t.dataset.multi.split(':'), l = filtro[g]; l.includes(v) ? l.splice(l.indexOf(v), 1) : l.push(v); render(); }
   else if (t.hasAttribute('data-abre-filtros')) { filtro.aberto = !filtro.aberto; render(); }
   else if (t.hasAttribute('data-limpa')) { GRUPOS.forEach(([g]) => filtro[g] = []); render(); }
