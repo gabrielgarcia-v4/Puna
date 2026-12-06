@@ -47,6 +47,22 @@ h2{font-size:17px;margin:22px 0 10px}
 .animal .info{flex:1;min-width:0}
 .animal .nome{font-weight:700}
 .animal .det{font-size:13px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* filtros extras e vitrine */
+.bt-vista{border:1px solid var(--borda);background:#fff;border-radius:20px;padding:7px 12px;font-size:14px;cursor:pointer}
+.mais-filtros{border:1px dashed var(--borda);background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;width:100%;text-align:left;cursor:pointer;margin:4px 0 10px}
+.mais-filtros.ativo{border:1px solid var(--verde);color:var(--verde);font-weight:600}
+.painel-filtros{padding:12px}
+.grupo-filtro{margin-bottom:8px}
+.grupo-filtro small{display:block;font-weight:600;color:var(--suave);margin-bottom:4px}
+.limpar{border:0;background:none;color:var(--verde);font-weight:600;padding:6px 0;cursor:pointer;font-size:15px}
+.grade-vitrine{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vitrine-card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.vitrine-foto{width:100%;aspect-ratio:1;object-fit:cover;background:var(--verde-claro);display:flex;align-items:center;justify-content:center;font-size:56px}
+.vitrine-info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px}
+.vitrine-info b{font-size:16px}
+.vitrine-info span{font-size:13px;color:var(--suave)}
+.vitrine-info .tag{align-self:flex-start;color:var(--verde)}
+@media (min-width:600px){.grade-vitrine{grid-template-columns:1fr 1fr 1fr}}
 /* formulário */
 .campo{margin-bottom:16px}
 .campo>label,.campo>.rot{display:block;font-weight:600;margin-bottom:6px;font-size:15px}

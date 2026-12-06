@@ -142,25 +142,41 @@ function telaInicio() {
     : '<div class="suave">Nenhum movimento ainda. Toque em <b>＋ Novo</b> para cadastrar o primeiro animal.</div>'}</div>`;
 }
 
-let filtro = { esp: 'todos', sit: 'ativos', q: '' };
+let filtro = { esp: 'todos', sit: 'ativos', q: '', sexo: [], idade: [], porte: [], castrado: [], aberto: false, vitrine: false };
+const semAcento = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const GRUPOS = [['sexo', 'Sexo', L.sexo], ['idade', 'Idade', L.idade], ['porte', 'Porte', L.porte], ['castrado', 'Castrado?', { sim: 'Castrado', nao: 'Não castrado' }]];
+
 function telaAnimais() {
-  const f = filtro;
+  const f = filtro, q = semAcento(f.q);
   const lista = db.animais.filter(a =>
     (f.esp === 'todos' || a.especie === f.esp) &&
     (f.sit === 'todos' || (f.sit === 'ativos' ? ativo(a) : a.situacao === f.sit)) &&
-    (!f.q || [a.nome, a.raca, a.pelagem].join(' ').toLowerCase().includes(f.q.toLowerCase()))
+    GRUPOS.every(([g]) => !f[g].length || f[g].includes(a[g])) &&
+    (!q || semAcento([a.nome, a.raca, a.pelagem, a.obs].join(' ')).includes(q))
   ).sort((x, y) => (y.criado || '').localeCompare(x.criado || ''));
   const bt = (grupo, k, v) => `<button data-filtro="${grupo}:${k}" class="${f[grupo] === k ? 'on' : ''}">${v}</button>`;
+  const bm = (grupo, k, v) => `<button data-multi="${grupo}:${k}" class="${f[grupo].includes(k) ? 'on' : ''}">${v}</button>`;
+  const nExtras = GRUPOS.reduce((n, [g]) => n + f[g].length, 0);
+  const cartao = a => f.vitrine ? `
+    <a class="vitrine-card" href="#animal/${a.id}">${fotoDe(a, 'vitrine-foto')}
+      <div class="vitrine-info"><b>${esc(nomeDe(a))}</b><span>${esc([L.sexo[a.sexo], L.idade[a.idade], L.porte[a.porte] && 'Porte ' + L.porte[a.porte].toLowerCase()].filter(Boolean).join(' · '))}</span>
+      ${a.castrado === 'sim' ? '<span class="tag">Castrado</span>' : ''}</div></a>` : `
+    <a class="animal" href="#animal/${a.id}">${fotoDe(a)}
+      <div class="info"><div class="nome">${esc(nomeDe(a))}</div><div class="det">${esc(detalhe(a))}</div></div>${tagSit(a)}</a>`;
   return `
-  <h1>Animais</h1>
-  <input class="busca" id="busca" placeholder="Buscar por nome, raça ou pelagem" value="${esc(f.q)}">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Animais</h1>
+    <button class="bt-vista" data-vitrine>${f.vitrine ? '☰ Lista' : '🖼️ Fotos grandes'}</button></div>
+  <input class="busca" id="busca" placeholder="Buscar por nome, raça, pelagem..." value="${esc(f.q)}">
   <div class="filtros">${bt('esp', 'todos', 'Todos')}${bt('esp', 'cao', '🐶 Cães')}${bt('esp', 'gato', '🐱 Gatos')}</div>
   <div class="filtros">${bt('sit', 'ativos', 'Sob cuidado')}${bt('sit', 'lar_temp', 'Lar temporário')}${bt('sit', 'adotado', 'Adotados')}${bt('sit', 'obito', 'Óbitos')}${bt('sit', 'todos', 'Todos')}</div>
-  <p class="suave">${lista.length} ${lista.length === 1 ? 'animal' : 'animais'}</p>
-  <div id="lista">${lista.map(a => `
-    <a class="animal" href="#animal/${a.id}">${fotoDe(a)}
-      <div class="info"><div class="nome">${esc(nomeDe(a))}</div><div class="det">${esc(detalhe(a))}</div></div>${tagSit(a)}</a>`).join('')
-    || '<div class="cartao suave">Nenhum animal encontrado.</div>'}</div>`;
+  <button class="mais-filtros ${nExtras ? 'ativo' : ''}" data-abre-filtros>⚙️ ${f.aberto ? 'Esconder filtros' : 'Mais filtros'}${nExtras ? ` (${nExtras})` : ''}</button>
+  ${f.aberto ? `<div class="cartao painel-filtros">
+    ${GRUPOS.map(([g, rot, op]) => `<div class="grupo-filtro"><small>${rot}</small><div class="filtros">${Object.entries(op).map(([k, v]) => bm(g, k, v)).join('')}</div></div>`).join('')}
+    ${nExtras ? '<button class="limpar" data-limpa>Limpar filtros</button>' : ''}
+  </div>` : ''}
+  <p class="suave">${lista.length} ${lista.length === 1 ? 'animal encontrado' : 'animais encontrados'}</p>
+  <div id="lista" class="${f.vitrine ? 'grade-vitrine' : ''}">${lista.map(cartao).join('')
+    || '<div class="cartao suave">Nenhum animal com essas características.</div>'}</div>`;
 }
 
 let fotosTmp = [];
@@ -319,6 +335,10 @@ document.addEventListener('click', e => {
   const a = db.animais.find(x => x.id === id);
 
   if (t.dataset.filtro) { const [g, v] = t.dataset.filtro.split(':'); filtro[g] = v; render(); }
+  else if (t.dataset.multi) { const [g, v] = t.dataset.multi.split(':'), l = filtro[g]; l.includes(v) ? l.splice(l.indexOf(v), 1) : l.push(v); render(); }
+  else if (t.hasAttribute('data-abre-filtros')) { filtro.aberto = !filtro.aberto; render(); }
+  else if (t.hasAttribute('data-limpa')) { GRUPOS.forEach(([g]) => filtro[g] = []); render(); }
+  else if (t.hasAttribute('data-vitrine')) { filtro.vitrine = !filtro.vitrine; render(); }
   else if (t.dataset.tiraFoto !== undefined) { fotosTmp.splice(+t.dataset.tiraFoto, 1); desenhaFotos(); }
   else if (t.dataset.saida) modalSaida(a, t.dataset.saida);
   else if (t.dataset.confirmaSaida) {
