@@ -70,26 +70,29 @@ async function enviaFoto(blob) {
 }
 
 // ---------- contas ----------
-const ehEntrada = a => a.entrada.tipo !== 'ja_estava' && a.entrada.data >= db.config.dataBase;
-const ehSaida = a => a.saida && a.saida.data >= db.config.dataBase;
+// Conta só quem tem ficha. Quem "já estava no abrigo" passa a contar no dia em que foi
+// cadastrado (aparece como "cadastrado", não como entrada nova).
+const dataLocal = iso => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const jaEstava = a => a.entrada.tipo === 'ja_estava';
+const ehEntrada = a => !jaEstava(a) && !!a.entrada.data;
+const ehSaida = a => !!a.saida;
 const ativo = a => a.situacao === 'abrigo' || a.situacao === 'lar_temp';
+const desde = a => jaEstava(a) ? dataLocal(a.criado) : (a.entrada.data || dataLocal(a.criado));
 
 function saldoAte(dataExclusiva) {
-  const ent = db.animais.filter(a => ehEntrada(a) && a.entrada.data < dataExclusiva).length;
-  const sai = db.animais.filter(a => ehSaida(a) && a.saida.data < dataExclusiva).length;
-  return db.config.base + ent - sai;
+  return db.animais.filter(a => desde(a) < dataExclusiva && !(a.saida && a.saida.data < dataExclusiva)).length;
 }
-const sobCuidado = () => saldoAte('9999-12-31');
+const sobCuidado = () => db.animais.filter(ativo).length;
 
 function movimentoMes(ano, mes) {
   const ini = `${ano}-${String(mes + 1).padStart(2, '0')}-01`;
   const fim = mes === 11 ? `${ano + 1}-01-01` : `${ano}-${String(mes + 2).padStart(2, '0')}-01`;
   const no = d => d >= ini && d < fim;
   const entradas = db.animais.filter(a => ehEntrada(a) && no(a.entrada.data));
+  const cadastrados = db.animais.filter(a => jaEstava(a) && no(desde(a)));
   const adocoes = db.animais.filter(a => ehSaida(a) && a.situacao === 'adotado' && no(a.saida.data));
   const obitos = db.animais.filter(a => ehSaida(a) && a.situacao === 'obito' && no(a.saida.data));
-  const inicial = saldoAte(ini);
-  return { ini, fim, entradas, adocoes, obitos, inicial, final: inicial + entradas.length - adocoes.length - obitos.length };
+  return { ini, fim, entradas, cadastrados, adocoes, obitos, inicial: saldoAte(ini), final: saldoAte(fim) };
 }
 
 function eventos() {
@@ -115,11 +118,12 @@ function chips(nome, opcoes, valor, tipo = 'radio') {
 // ---------- telas ----------
 function telaInicio() {
   const d = new Date(), m = movimentoMes(d.getFullYear(), d.getMonth());
-  const total = sobCuidado(), cad = db.animais.filter(ativo).length;
-  const pct = Math.min(100, Math.round(cad / Math.max(total, 1) * 100));
+  const total = sobCuidado(), meta = db.config.base;
+  const jaCad = db.animais.filter(a => jaEstava(a) && ativo(a)).length;
+  const pct = Math.min(100, Math.round(total / Math.max(meta, 1) * 100));
   const ev = eventos().slice(0, 8);
   return `
-  <div class="cartao destaque"><small>Animais sob cuidado hoje</small><div class="num">${total}</div><small>${fmt(hoje())}</small></div>
+  <div class="cartao destaque"><small>Animais sob cuidado hoje</small><div class="num">${total}</div><small>cadastrados no sistema · ${fmt(hoje())}</small></div>
   <h2>Em ${MESES[d.getMonth()]}</h2>
   <div class="grade3">
     <div class="cartao kpi entrada"><div class="num">${m.entradas.length}</div><div class="rot">Entraram</div></div>
@@ -127,9 +131,9 @@ function telaInicio() {
     <div class="cartao kpi obito"><div class="num">${m.obitos.length}</div><div class="rot">Óbitos</div></div>
   </div>
   <div class="cartao">
-    <strong>Fichas cadastradas</strong>
+    <strong>Cadastro em andamento</strong>
     <div class="barra"><i style="width:${pct}%"></i></div>
-    <div class="suave">${cad} de ${total} animais já têm ficha (${pct}%)</div>
+    <div class="suave">${total} de cerca de ${meta} animais já têm ficha (${pct}%)${jaCad ? ` · ${jaCad} que já estavam no abrigo` : ''}</div>
   </div>
   <h2>Últimos movimentos</h2>
   <div class="cartao">${ev.length ? ev.map(e => `
@@ -170,7 +174,7 @@ function telaForm(a) {
     <div class="cartao">
       <div class="campo"><span class="rot">Como chegou? <span class="obrig">*</span></span>${chips('entrada_tipo', L.entrada, a.entrada.tipo)}</div>
       <div class="campo" id="campo-data"><label for="entrada_data">Data de entrada</label><input type="date" id="entrada_data" name="entrada_data" value="${a.entrada.data || ''}"></div>
-      <p class="suave" id="dica-ja" hidden>Animais que já estavam no abrigo não contam como entrada no relatório: só passam a ter ficha.</p>
+      <p class="suave" id="dica-ja" hidden>Animais que já estavam no abrigo entram no total, mas aparecem no relatório como "cadastrados", não como entrada nova.</p>
     </div>
     <div class="cartao">
       <div class="campo"><span class="rot">Fotos</span><div class="fotos" id="fotos"></div>
@@ -258,7 +262,6 @@ function telaRelatorio() {
   const por = (lista, esp) => lista.filter(a => a.especie === esp).length;
   const linha = (rot, lista) => `<tr><td>${rot}</td><td>${por(lista, 'cao')}</td><td>${por(lista, 'gato')}</td><td><b>${lista.length}</b></td></tr>`;
   const nomes = lista => lista.length ? lista.map(a => esc(nomeDe(a))).join(', ') : '—';
-  const antesDaBase = m.fim <= db.config.dataBase;
   return `
   <h1>Relatório mensal</h1>
   <div class="mes-sel nao-imprime"><button data-mes="-1">‹</button><strong>${MESES[relMes.mes]} de ${relMes.ano}</strong><button data-mes="1">›</button></div>
@@ -266,27 +269,25 @@ function telaRelatorio() {
     <p style="margin:0 0 6px"><b>ARCA – Associação Protetora aos Animais de Rua</b></p>
     <p class="suave" style="margin:0">Movimento de animais · ${MESES[relMes.mes]} de ${relMes.ano}</p>
   </div>
-  ${antesDaBase ? `<div class="cartao suave">O controle começou em ${fmt(db.config.dataBase)}. Meses anteriores não têm registro.</div>` : `
   <div class="cartao">
     <div class="saldo"><span>Animais no início do mês</span><b>${m.inicial}</b></div>
     <table><thead><tr><th></th><th>🐶 Cães</th><th>🐱 Gatos</th><th>Total</th></tr></thead><tbody>
-      ${linha('Entraram', m.entradas)}${linha('Adotados', m.adocoes)}${linha('Óbitos', m.obitos)}
+      ${linha('Entraram', m.entradas)}${m.cadastrados.length ? linha('Cadastrados (já estavam no abrigo)', m.cadastrados) : ''}${linha('Adotados', m.adocoes)}${linha('Óbitos', m.obitos)}
     </tbody></table>
     <div class="saldo"><span>Animais no fim do mês</span><b>${m.final}</b></div>
   </div>
   <div class="cartao"><b>Adotados:</b> <span class="suave">${nomes(m.adocoes)}</span></div>
   <div class="cartao"><b>Entraram:</b> <span class="suave">${nomes(m.entradas)}</span></div>
   <div class="cartao"><b>Óbitos:</b> <span class="suave">${nomes(m.obitos)}</span></div>
-  <button class="btn nao-imprime" onclick="window.print()">🖨️ Imprimir / salvar PDF</button>`}`;
+  <button class="btn nao-imprime" onclick="window.print()">🖨️ Imprimir / salvar PDF</button>`;
 }
 
 function telaConfig() {
   return `
   <h1>Configurações</h1>
   <form id="form-config" class="cartao">
-    <div class="campo"><label for="base">Quantos animais havia sob cuidado no início do controle?</label><input type="number" id="base" min="0" value="${db.config.base}"></div>
-    <div class="campo"><label for="dataBase">Data de início do controle</label><input type="date" id="dataBase" value="${db.config.dataBase}"></div>
-    <p class="suave">Daqui pra frente, o total sob cuidado = esse número + entradas − adoções − óbitos.</p>
+    <div class="campo"><label for="base">Quantos animais vocês estimam ter hoje?</label><input type="number" id="base" min="0" value="${db.config.base}"></div>
+    <p class="suave">Serve só para a barra de "Cadastro em andamento". O total sob cuidado conta apenas os animais cadastrados.</p>
     <button class="btn" type="submit">Salvar</button>
   </form>
   <div class="cartao">
@@ -356,8 +357,8 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.id === 'login') return entrar(e.target);
   if (e.target.id === 'form-config') {
-    const base = Math.max(0, parseInt($('#base').value) || 0), dataBase = $('#dataBase').value || hoje();
-    const { error } = await sb.from('config').update({ base, data_base: dataBase }).eq('id', 1);
+    const base = Math.max(0, parseInt($('#base').value) || 0), dataBase = db.config.dataBase;
+    const { error } = await sb.from('config').update({ base }).eq('id', 1);
     if (error) return erro(error);
     db.config = { base, dataBase };
     alert('Configurações salvas.'); location.hash = '#inicio'; return;
