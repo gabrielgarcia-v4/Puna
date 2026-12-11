@@ -51,15 +51,26 @@ export default function Clientes() {
       </div>
 
       <div className="relative grid flex-1 place-items-center py-16 text-center" aria-live="polite">
-        <div data-selo aria-hidden="true" className="absolute">
-          <Chama className="h-[min(52vh,460px)] text-chama/60" />
+        <div data-selo aria-hidden="true" className="absolute -translate-y-[8%]">
+          {/* Todas as fotos ficam montadas (corte instantâneo); só a do cliente ativo aparece. */}
+          {clientes.map((cl) =>
+            "foto" in cl ? (
+              <img
+                key={cl.slug}
+                src={cl.foto}
+                alt=""
+                className={`h-[min(50vh,440px)] w-auto rounded-[4px] shadow-[0_30px_60px_rgb(18_16_13/0.35)] ${cl.slug === c.slug ? "block" : "hidden"}`}
+              />
+            ) : null,
+          )}
+          {!("foto" in c) && <Chama className="h-[min(52vh,460px)] text-chama/60" />}
         </div>
-        <div className="relative">
-          <p data-nome className="expandido text-[clamp(40px,8.6vw,150px)] leading-[0.9] uppercase">
+        <div className={`relative ${"foto" in c ? "mt-[min(34vh,300px)]" : ""}`}>
+          <p data-nome className="expandido text-[clamp(30px,8.6vw,150px)] leading-[0.9] uppercase [text-shadow:0_0_1px_var(--color-papel-claro)]">
             {c.cliente}
           </p>
-          <p className="mt-6 font-mono text-[13px] tracking-[0.3em] text-carvao uppercase">{c.area}</p>
-          <p className="mt-2 font-mao text-[15px] text-brasa">case em breve</p>
+          <p className="mt-6"><span className="inline-block bg-papel-claro px-3 py-1 font-mono text-[13px] tracking-[0.3em] text-carvao uppercase">{c.area}</span></p>
+          <p className="mt-2"><span className="inline-block -rotate-2 bg-papel-claro px-2 font-mao text-[15px] text-brasa">case em breve</span></p>
         </div>
       </div>
 

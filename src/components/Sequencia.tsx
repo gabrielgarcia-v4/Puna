@@ -36,6 +36,13 @@ export default function Sequencia() {
               tc.textContent = `00:00:${String(s).padStart(2, "0")}:${String(f % 24).padStart(2, "0")}`;
               const n = Math.min(quadros.length, Math.floor(self.progress * (quadros.length - 0.001)) + 1);
               contador.textContent = `${String(n).padStart(2, "0")} / ${String(quadros.length).padStart(2, "0")}`;
+              // Só o vídeo do quadro na tela toca.
+              quadros.forEach((qd, k) => {
+                const v = qd.querySelector("video");
+                if (!v) return;
+                if (k === n - 1) v.play().catch(() => {});
+                else v.pause();
+              });
             },
           },
         });
@@ -63,13 +70,30 @@ export default function Sequencia() {
       {sequencia.map((item, i) =>
         item.tipo === "frase" ? (
           <div key={i} data-quadro className="seq-quadro absolute inset-0 grid place-items-center overflow-hidden">
-            <div data-luz className={`absolute -inset-[6%] ${luzes[item.luz]}`} />
-            {item.luz === "ambar" && <div className="persiana absolute inset-0 mix-blend-screen" />}
+            {/* Fundo: a própria cena, desfocada e tingida pela luz. */}
+            <div data-luz className={`absolute -inset-[6%] ${luzes[item.luz]}`}>
+              <img src={`/midia/${item.video}.webp`} alt="" className="size-full scale-110 object-cover opacity-55 mix-blend-luminosity blur-2xl" />
+            </div>
+            {/* A filmagem em formato reel (9:16). No celular ocupa a tela toda. */}
+            <div className="absolute inset-0 overflow-hidden md:inset-auto md:top-1/2 md:left-1/2 md:aspect-[9/16] md:h-[78vh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[3px] md:shadow-[0_40px_90px_rgb(0_0_0/0.6)]">
+              <video
+                className="size-full object-cover"
+                style={{ objectPosition: item.foco }}
+                src={`/midia/${item.video}.mp4`}
+                poster={`/midia/${item.video}.webp`}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_28%,rgb(0_0_0/0.6)_50%,transparent_72%)]" />
+            </div>
             <div className="absolute inset-x-0 top-0 h-[8vh] bg-black" />
             <div className="absolute inset-x-0 bottom-0 h-[8vh] bg-black" />
             <p
               data-frase
-              className="relative px-6 text-center font-mono text-[clamp(14px,1.7vw,24px)] tracking-[0.5em] text-papel-claro lowercase [text-shadow:0_1px_12px_rgb(0_0_0/0.45)]"
+              className="relative px-6 text-center font-mono text-[clamp(14px,1.7vw,24px)] tracking-[0.5em] text-papel-claro lowercase [text-shadow:0_1px_3px_rgb(0_0_0/0.9),0_0_24px_rgb(0_0_0/0.7)]"
             >
               {item.texto}
             </p>
