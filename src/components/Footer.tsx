@@ -2,13 +2,12 @@ import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { revealLines } from "@/lib/animations";
 import { contato } from "@/content/site";
-import { Logo } from "./Brand";
-import { PillLink } from "./ui";
+import { Arrow, Chama, Rotulo, ext } from "@/components/ui";
 
-const canais = [
-  ["WhatsApp", contato.whatsapp],
-  ["E-mail", contato.email],
-  ["Instagram", contato.instagram],
+const links = [
+  { label: "WhatsApp", href: contato.whatsapp, detalhe: "(51) 99230-2215" },
+  { label: "E-mail", href: contato.email, detalhe: "atendimento@punastudios.com" },
+  { label: "Instagram", href: contato.instagram, detalhe: "@punastudios" },
 ];
 
 export default function Footer() {
@@ -16,15 +15,19 @@ export default function Footer() {
 
   useGSAP(
     () => {
+      const q = gsap.utils.selector(ref);
       gsap.matchMedia().add(MOTION_OK, () => {
         revealLines(ref.current!);
-        gsap.from("[data-canal]", {
-          y: 40,
-          autoAlpha: 0,
+        gsap.fromTo(
+          q("[data-mao]"),
+          { clipPath: "inset(-20% 100% -20% 0%)" },
+          { clipPath: "inset(-20% 0% -20% 0%)", duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: q("[data-mao]")[0], start: "top 90%", once: true } },
+        );
+        gsap.from(q("[data-rodape-chama]"), {
+          clipPath: "inset(100% 0% 0% 0%)",
           duration: 1.4,
-          stagger: 0.12,
-          ease: "expo.out",
-          scrollTrigger: { trigger: "[data-canais]", start: "top 92%", once: true },
+          ease: "power3.inOut",
+          scrollTrigger: { trigger: q("[data-rodape-chama]")[0], start: "top bottom", once: true },
         });
       });
     },
@@ -32,36 +35,61 @@ export default function Footer() {
   );
 
   return (
-    <footer ref={ref} id="contato" className="relative z-10 overflow-hidden bg-mint text-ink">
-      <div className="relative mx-auto w-[min(100%-8vw,1500px)] pt-[clamp(130px,13vw,230px)] pb-10">
-        <p className="text-[12px] tracking-[0.35em] text-ink/60 uppercase">Support your local studio®</p>
-        <h2 data-reveal className="mt-6 max-w-[12ch] font-display text-[clamp(52px,8vw,150px)] leading-[0.92] font-normal tracking-[-0.04em]">
-          Vamos criar <em className="font-light">junto?</em>
+    <footer id="contato" ref={ref} className="relative overflow-hidden bg-carvao px-[clamp(18px,3vw,44px)] pt-[clamp(96px,12vw,180px)] pb-8">
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-[30%] left-1/2 size-[min(120vw,1100px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(228_87_46/0.22),rgb(243_211_74/0.06)_40%,transparent_66%)]"
+      />
+
+      <div className="relative">
+        <Rotulo className="text-papel/60">Contato</Rotulo>
+        <h2 className="expandido mt-6 text-[clamp(38px,9.4vw,164px)] leading-[0.86] uppercase">
+          <span data-reveal className="block">
+            Bora cozinhar
+          </span>
+          <span data-reveal className="block">
+            sua marca?
+          </span>
         </h2>
-        <div className="mt-12">
-          <PillLink href={contato.whatsapp}>Conversar com a Puna</PillLink>
-        </div>
+        <p data-mao className="mt-3 -rotate-[5deg] sm:ml-[clamp(0px,30vw,560px)] sm:w-max font-mao text-[clamp(26px,4vw,64px)] text-chama">
+          junto, com fogo.
+        </p>
 
-        <ul data-canais className="mt-[clamp(70px,9vw,140px)] flex flex-wrap gap-x-[clamp(28px,4vw,64px)] gap-y-4">
-          {canais.map(([label, href]) => (
-            <li key={label} data-canal>
-              <a
-                href={href}
-                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                data-hover="underline"
-                className="relative block py-2 font-display text-[clamp(22px,2vw,32px)] font-light"
-              >
-                {label}
-                <span data-underline className="absolute inset-x-0 bottom-1 h-px origin-left scale-x-0 bg-current" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-[clamp(48px,6vw,90px)] flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
+          <a
+            href={contato.whatsapp}
+            {...ext(contato.whatsapp)}
+            data-hover="pill"
+            className="inline-flex w-max items-center gap-5 rounded-full bg-chama py-2 pr-2 pl-8 text-carvao"
+          >
+            <span className="expandido text-[clamp(15px,1.2vw,18px)] uppercase">Chamar no WhatsApp</span>
+            <span data-hover-arrow className="grid size-[clamp(48px,4vw,60px)] place-items-center rounded-full bg-carvao text-chama">
+              <Arrow className="size-[42%]" />
+            </span>
+          </a>
 
-        <div className="mt-16 flex flex-col justify-between gap-6 border-t border-ink/15 pt-8 text-sm md:flex-row md:items-center">
-          <Logo className="w-24" />
-          <p className="text-ink/60">Puna Studios · Porto Alegre · {new Date().getFullYear()}</p>
+          <ul className="grid gap-5 sm:grid-cols-3 sm:gap-10">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} {...ext(l.href)} data-hover="underline" className="group block">
+                  <Rotulo className="text-papel/50">{l.label}</Rotulo>
+                  <span className="relative mt-1 block font-mono text-[14px]">
+                    {l.detalhe}
+                    <span data-underline className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-chama" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      <div className="relative mt-[clamp(80px,10vw,150px)] flex items-end justify-between gap-6 border-t border-papel/15 pt-6">
+        <Rotulo className="text-papel/50">© {new Date().getFullYear()} Puna Studios · Porto Alegre, RS</Rotulo>
+        <div data-rodape-chama className="[filter:drop-shadow(0_0_14px_rgb(243_211_74/0.4))]">
+          <Chama className="h-14 text-chama" />
+        </div>
+        <Rotulo className="hidden text-papel/50 sm:block">Feito no fogo</Rotulo>
       </div>
     </footer>
   );

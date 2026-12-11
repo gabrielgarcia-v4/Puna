@@ -11,17 +11,28 @@ Stack: Vite, React, TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText)
 - Hovers com movimento: atributo `data-hover` (`src/components/HoverEffects.tsx`).
 - Respeitar `prefers-reduced-motion` com `gsap.matchMedia()`.
 
+## Direção visual
+
+"Acabamento de estúdio, atitude de rua": cozinha de restaurante à noite (carvão + luz âmbar), comanda de papel,
+palavra escrita à mão, granulação de filme e um azul cobalto chapado só na vitrine de clientes.
+O símbolo é a chama desenhada à mão (`public/marca/chama.png`), não segue o manual antigo da marca.
+
 ## Onde fica cada coisa
 
-- `src/content/site.ts` — todos os textos: manifesto, faixa, serviços, clientes e contato.
-- `src/components/` — uma seção por arquivo (Hero, Faixa, Intro, Manifesto, Servicos, Trabalhos, Footer).
-- `src/components/Brand.tsx` — logo, palavra, símbolo e padrão como máscaras (a cor vem de `text-*`).
-- `public/brand/` — SVGs/PNG extraídos do `LOGOPUNA.pdf`.
-- `src/index.css` — paleta da marca (verde pastel, oliva, areia) e fontes (Fraunces com eixo SOFT + DM Sans).
+- `src/content/site.ts` — todos os textos: sequência, manifesto, cardápio (serviços), clientes e contato.
+- `src/components/` — uma seção por arquivo: Hero, Faixa, Sequencia (corte seco fixado), Manifesto, Cardapio (comandas), Clientes (flipbook), Footer, Grao (granulação).
+- `src/components/ui.tsx` — `Chama` (máscara, cor vem de `text-*`), `Rotulo`, `Arrow`.
+- `src/index.css` — paleta (carvão, papel, chama, brasa, cobalto), fontes (Archivo largo, IBM Plex Mono, Rock Salt) e as "luzes" que fazem as vezes de filmagem.
+- `public/brand/` — arquivos da identidade antiga (não usados no site atual).
+
+## Próximo passo de conteúdo
+
+Os quadros de frase da `Sequencia` usam luz em CSS (`luz-ambar`, `luz-brasa`, `luz-rua`) no lugar de vídeo.
+Quando houver filmagem real dos clientes, ela entra ali.
 
 ## Pendências antes de publicar
 
-- Confirmar com cada cliente se o nome pode aparecer na seção Trabalhos.
+- Confirmar com cada cliente se o nome pode aparecer na seção Clientes.
 
 ## Rodar localmente
 

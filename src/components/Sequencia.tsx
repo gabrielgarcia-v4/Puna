@@ -1,0 +1,104 @@
+import { useRef } from "react";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { sequencia } from "@/content/site";
+import { Rotulo } from "@/components/ui";
+
+const luzes = { ambar: "luz-ambar", brasa: "luz-brasa", rua: "luz-rua" } as const;
+
+/**
+ * Corte seco, quadro a quadro, conforme rola: frase datilografada sobre "filmagem",
+ * depois tela preta com uma palavra escrita à mão.
+ */
+export default function Sequencia() {
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(ref);
+      gsap.matchMedia().add(MOTION_OK, () => {
+        const quadros = q("[data-quadro]");
+        const tc = q("[data-timecode]")[0];
+        const contador = q("[data-contador]")[0];
+        gsap.set(quadros, { autoAlpha: 0 });
+        gsap.set(quadros[0], { autoAlpha: 1 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top top",
+            end: `+=${(quadros.length - 1) * 70}%`,
+            pin: true,
+            scrub: true,
+            onUpdate: (self) => {
+              const f = Math.floor(self.progress * 24 * 14);
+              const s = Math.floor(f / 24);
+              tc.textContent = `00:00:${String(s).padStart(2, "0")}:${String(f % 24).padStart(2, "0")}`;
+              const n = Math.min(quadros.length, Math.floor(self.progress * (quadros.length - 0.001)) + 1);
+              contador.textContent = `${String(n).padStart(2, "0")} / ${String(quadros.length).padStart(2, "0")}`;
+            },
+          },
+        });
+
+        quadros.forEach((quadro, i) => {
+          if (i > 0) {
+            tl.set(quadro, { autoAlpha: 1 }, i - 0.5);
+            tl.set(quadros[i - 1], { autoAlpha: 0 }, i - 0.5);
+          }
+          const ini = Math.max(0, i - 0.5);
+          const frase = quadro.querySelector("[data-frase]");
+          const palavra = quadro.querySelector("[data-palavra]");
+          const luz = quadro.querySelector("[data-luz]");
+          if (frase) tl.fromTo(frase, { letterSpacing: "0.95em" }, { letterSpacing: "0.5em", duration: 1 }, ini);
+          if (luz) tl.fromTo(luz, { xPercent: -4, scale: 1.12 }, { xPercent: 4, scale: 1.04, duration: 1 }, ini);
+          if (palavra) tl.fromTo(palavra, { scale: 1.12, rotate: -3 }, { scale: 1, rotate: 0, duration: 1 }, ini);
+        });
+      });
+    },
+    { scope: ref },
+  );
+
+  return (
+    <section ref={ref} aria-label="Do pensamento à marca" className="seq-palco relative h-svh overflow-hidden bg-carvao">
+      {sequencia.map((item, i) =>
+        item.tipo === "frase" ? (
+          <div key={i} data-quadro className="seq-quadro absolute inset-0 grid place-items-center overflow-hidden">
+            <div data-luz className={`absolute -inset-[6%] ${luzes[item.luz]}`} />
+            {item.luz === "ambar" && <div className="persiana absolute inset-0 mix-blend-screen" />}
+            <div className="absolute inset-x-0 top-0 h-[8vh] bg-black" />
+            <div className="absolute inset-x-0 bottom-0 h-[8vh] bg-black" />
+            <p
+              data-frase
+              className="relative px-6 text-center font-mono text-[clamp(14px,1.7vw,24px)] tracking-[0.5em] text-papel-claro lowercase [text-shadow:0_1px_12px_rgb(0_0_0/0.45)]"
+            >
+              {item.texto}
+            </p>
+          </div>
+        ) : (
+          <div key={i} data-quadro className="seq-quadro absolute inset-0 grid place-items-center bg-black">
+            <p data-palavra className="font-mao text-[clamp(52px,11vw,180px)] leading-none text-chama uppercase">
+              {item.texto}
+            </p>
+          </div>
+        ),
+      )}
+
+      {/* Monitor de câmera por cima de tudo. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[calc(8vh+14px)] flex justify-between px-[clamp(18px,3vw,44px)] text-papel/75">
+        <span className="flex items-center gap-2">
+          <span className="size-2 animate-pulse rounded-full bg-brasa" />
+          <Rotulo>Rec</Rotulo>
+          <Rotulo className="tabular-nums">
+            <span data-timecode>00:00:00:00</span>
+          </Rotulo>
+        </span>
+        <Rotulo className="hidden sm:inline">Cam A · 24 fps · POA</Rotulo>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[calc(8vh+14px)] flex justify-end px-[clamp(18px,3vw,44px)] text-papel/75">
+        <Rotulo className="tabular-nums">
+          <span data-contador>01 / {String(sequencia.length).padStart(2, "0")}</span>
+        </Rotulo>
+      </div>
+    </section>
+  );
+}

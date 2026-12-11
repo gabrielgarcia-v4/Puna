@@ -1,25 +1,21 @@
-import { Fragment, useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { useRef } from "react";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { faixa } from "@/content/site";
-import { Simbolo } from "./Brand";
+import { Chama } from "@/components/ui";
 
-/** Faixa de palavras que corre devagar e acompanha, suave, a velocidade do scroll. */
+/** Faixa amarela de comanda/fita: corre para o lado e acelera com a rolagem. */
 export default function Faixa() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        const loop = gsap.to("[data-faixa-track]", { xPercent: -50, duration: 60, ease: "none", repeat: -1 });
-
+        const loop = gsap.to(ref.current!.querySelector("[data-trilho]"), { xPercent: -50, duration: 28, ease: "none", repeat: -1 });
         ScrollTrigger.create({
-          trigger: ref.current,
-          start: "top bottom",
-          end: "bottom top",
           onUpdate: (self) => {
-            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 900, 2);
-            gsap.to(loop, { timeScale: self.direction * boost, duration: 0.4, overwrite: true });
-            gsap.to(loop, { timeScale: self.direction, duration: 2, delay: 0.4 });
+            const v = gsap.utils.clamp(-4, 4, self.getVelocity() / 400);
+            gsap.to(loop, { timeScale: 1 + Math.abs(v), duration: 0.3, overwrite: true });
+            gsap.to(loop, { timeScale: 1, duration: 1.2, delay: 0.3 });
           },
         });
       });
@@ -27,26 +23,23 @@ export default function Faixa() {
     { scope: ref },
   );
 
-  const itens = [...faixa, ...faixa];
-
+  const itens = [...faixa, ...faixa, ...faixa];
   return (
-    <section ref={ref} id="faixa" aria-label={faixa.join(", ")} className="relative z-10 overflow-hidden border-y border-ink/10 bg-mint-soft py-[clamp(22px,2.6vw,44px)] text-ink">
-      <div data-faixa-track aria-hidden="true" className="flex w-max items-center">
-        {[0, 1].map((copy) => (
-          <div key={copy} className="flex items-center">
-            {itens.map((p, i) => (
-              <Fragment key={`${copy}-${i}`}>
-                <span className="px-[clamp(20px,2.6vw,48px)] font-display text-[clamp(44px,6.4vw,112px)] leading-none font-light tracking-[-0.03em] whitespace-nowrap italic">
-                  {p}
-                </span>
-                <span className="block w-[clamp(18px,1.8vw,30px)] text-sage">
-                  <Simbolo className="w-full" />
-                </span>
-              </Fragment>
+    <div ref={ref} className="relative z-10 -my-4 overflow-hidden py-4" aria-hidden="true">
+      <div className="-ml-[3vw] w-[106vw] -rotate-[1.2deg] overflow-hidden bg-chama py-3 text-carvao">
+      <div data-trilho className="flex w-max">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0 items-center">
+            {itens.map((f, i) => (
+              <span key={i} className="flex items-center gap-6 pr-6 font-mono text-[13px] font-medium tracking-[0.25em] uppercase">
+                {f}
+                <Chama className="h-4 text-brasa" />
+              </span>
             ))}
           </div>
         ))}
       </div>
-    </section>
+      </div>
+    </div>
   );
 }

@@ -1,11 +1,12 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Faixa from "@/components/Faixa";
-import Intro from "@/components/Intro";
+import Sequencia from "@/components/Sequencia";
 import Manifesto from "@/components/Manifesto";
-import Servicos from "@/components/Servicos";
-import Trabalhos from "@/components/Trabalhos";
+import Cardapio from "@/components/Cardapio";
+import Clientes from "@/components/Clientes";
 import Footer from "@/components/Footer";
+import Grao from "@/components/Grao";
 
 export default function Home() {
   return (
@@ -14,12 +15,13 @@ export default function Home() {
       <main>
         <Hero />
         <Faixa />
-        <Intro />
+        <Sequencia />
         <Manifesto />
-        <Servicos />
-        <Trabalhos />
+        <Cardapio />
+        <Clientes />
       </main>
       <Footer />
+      <Grao />
     </>
   );
 }

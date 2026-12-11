@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 export function Arrow({ className = "size-[1em]" }: { className?: string }) {
   return (
@@ -8,22 +8,14 @@ export function Arrow({ className = "size-[1em]" }: { className?: string }) {
   );
 }
 
-const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
-
-/** Pílula com seta em círculo. */
-export function PillLink({ href, children, tone = "dark" }: { href: string; children: ReactNode; tone?: "dark" | "light" }) {
-  const dark = tone === "dark";
-  return (
-    <a
-      href={href}
-      {...ext(href)}
-      data-hover="pill"
-      className={`inline-flex h-[clamp(60px,5.4vw,84px)] items-center gap-5 rounded-full py-2 pr-2 pl-[clamp(28px,2.6vw,44px)] text-[clamp(15px,1.2vw,18px)] font-medium tracking-wide ${dark ? "bg-ink text-mint" : "bg-paper-soft text-ink"}`}
-    >
-      <span>{children}</span>
-      <span data-hover-arrow className={`grid aspect-square h-full place-items-center rounded-full ${dark ? "bg-mint text-ink" : "bg-ink text-mint"}`}>
-        <Arrow className="size-[42%]" />
-      </span>
-    </a>
-  );
+/** Chama desenhada à mão. A cor vem do `text-*`. */
+export function Chama({ className = "", ...rest }: ComponentProps<"span">) {
+  return <span aria-hidden="true" {...rest} className={`chama ${className}`} />;
 }
+
+/** Rótulo pequeno em mono, caixa alta. */
+export function Rotulo({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`font-mono text-[11px] tracking-[0.22em] uppercase ${className}`}>{children}</span>;
+}
+
+export const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});

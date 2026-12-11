@@ -7,40 +7,52 @@ export const contato = {
 };
 
 export const nav = [
-  { href: "#servicos", label: "O que fazemos" },
-  { href: "#trabalhos", label: "Clientes" },
+  { href: "#cardapio", label: "Cardápio" },
+  { href: "#clientes", label: "Clientes" },
   { href: "#contato", label: "Contato" },
 ];
 
 export const faixa = ["Branding", "Conteúdo", "Performance", "Planejamento"];
 
-export const manifesto = "Marca não é logo. É o que as pessoas sentem quando lembram de você.";
+/*
+  Sequência fixada (inspirada em vídeo de cozinha): frase datilografada, palavra escrita à mão, frase, palavra...
+  `luz` é a "filmagem" atrás da frase. Quando houver vídeos reais, eles entram no lugar da luz.
+*/
+export const sequencia = [
+  { tipo: "frase", texto: "antes de virar marca,", luz: "ambar" },
+  { tipo: "palavra", texto: "Ideia" },
+  { tipo: "frase", texto: "passa pelo fogo,", luz: "brasa" },
+  { tipo: "palavra", texto: "Fogo" },
+  { tipo: "frase", texto: "ganha a rua,", luz: "rua" },
+  { tipo: "palavra", texto: "Rua" },
+  { tipo: "frase", texto: "e aí vira nome.", luz: "ambar" },
+  { tipo: "palavra", texto: "Marca" },
+] as const;
+
+export const manifesto = {
+  titulo: ["Acabamento", "de estúdio."],
+  mao: "atitude de rua.",
+  texto:
+    "A Puna é um estúdio criativo de Porto Alegre. Marca, conteúdo e performance para negócio de verdade: barbearia, café, hamburgueria, time, evento. Capricho de cozinha estrelada, pé no chão da esquina.",
+};
 
 export const servicos = [
-  { nome: "Branding", frase: "Cara própria, do logo ao tom de voz.", itens: ["Posicionamento", "Identidade visual", "Tom de voz"], tom: "mint" },
-  { nome: "Conteúdo", frase: "Vídeo e social com gente de verdade.", itens: ["Reels e vídeo", "Social media", "Design"], tom: "ink" },
-  { nome: "Performance", frase: "Atenção que vira resultado.", itens: ["Mídia paga", "Funil e CRM", "Relatórios"], tom: "sand" },
-  { nome: "Planejamento", frase: "O mapa antes do movimento.", itens: ["Diagnóstico", "Benchmarking", "Playbooks"], tom: "sage" },
+  { nome: "Branding", frase: "Cara própria, do logo ao tom de voz.", itens: ["Posicionamento", "Identidade visual", "Tom de voz"] },
+  { nome: "Conteúdo", frase: "Vídeo e social com gente de verdade.", itens: ["Reels e vídeo", "Social media", "Design"] },
+  { nome: "Performance", frase: "Atenção que vira resultado.", itens: ["Mídia paga", "Funil e CRM", "Relatórios"] },
+  { nome: "Planejamento", frase: "O mapa antes do movimento.", itens: ["Diagnóstico", "Benchmarking", "Playbooks"] },
 ] as const;
 
 // TODO antes de publicar: confirmar com cada cliente se o nome pode aparecer no site.
-// `area` é o segmento do cliente (aparece no card do hover).
-// `slug` já reserva o endereço da página de cada cliente (ex.: /clientes/fr-consorcio), que ainda será criada.
-export const trabalhos = [
-  { cliente: "FR Consórcio", slug: "fr-consorcio", area: "Consórcio", tom: "mint" },
-  { cliente: "Casamentos", slug: "casamentos", area: "Eventos", tom: "sand" },
-  { cliente: "Brasamind", slug: "brasamind", area: "Evento de networking", tom: "sage" },
-  { cliente: "AXEN Gestão", slug: "axen-gestao", area: "Contabilidade", tom: "mint" },
-  { cliente: "Bravos", slug: "bravos", area: "Futebol americano", tom: "sand" },
-  { cliente: "Paloma Ferreira", slug: "paloma-ferreira", area: "Marca pessoal", tom: "sage" },
-  { cliente: "Brasa Nobre", slug: "brasa-nobre", area: "Hamburgueria", tom: "mint" },
-  { cliente: "The Bronx", slug: "the-bronx", area: "Barbearia", tom: "sand" },
-  { cliente: "Bux Coffee", slug: "bux-coffee", area: "Cafeteria", tom: "sage" },
+// `area` é o segmento do cliente. `slug` reserva o endereço da página de cada cliente (ex.: /clientes/fr-consorcio).
+export const clientes = [
+  { cliente: "FR Consórcio", slug: "fr-consorcio", area: "Consórcio" },
+  { cliente: "Casamentos", slug: "casamentos", area: "Eventos" },
+  { cliente: "Brasamind", slug: "brasamind", area: "Evento de networking" },
+  { cliente: "AXEN Gestão", slug: "axen-gestao", area: "Contabilidade" },
+  { cliente: "Bravos", slug: "bravos", area: "Futebol americano" },
+  { cliente: "Paloma Ferreira", slug: "paloma-ferreira", area: "Marca pessoal" },
+  { cliente: "Brasa Nobre", slug: "brasa-nobre", area: "Hamburgueria" },
+  { cliente: "The Bronx", slug: "the-bronx", area: "Barbearia" },
+  { cliente: "Bux Coffee", slug: "bux-coffee", area: "Cafeteria" },
 ] as const;
-
-export const tons = {
-  mint: "bg-mint text-ink",
-  ink: "bg-ink text-mint-soft",
-  sand: "bg-sand text-ink",
-  sage: "bg-sage text-ink",
-} as const;

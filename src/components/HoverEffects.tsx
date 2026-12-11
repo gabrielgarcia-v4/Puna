@@ -27,6 +27,8 @@ const effects: Record<string, Build> = {
       .timeline({ paused: true })
       .fromTo(line, { scaleX: 0, transformOrigin: "left" }, { scaleX: 1, duration: 0.4, ease: "power3.out" });
   },
+  // comanda do cardápio: endireita e desce um pouco, como se alguém puxasse
+  comanda: (el) => gsap.timeline({ paused: true }).to(el, { rotation: 0, y: 14, duration: 0.5, ease: "back.out(2)" }),
   nudge: (el) => gsap.timeline({ paused: true }).to(el, { x: 5, duration: 0.3, ease: "power2.out" }),
 };
 
