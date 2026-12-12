@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import Faixa from "@/components/Faixa";
 import Sequencia from "@/components/Sequencia";
 import Manifesto from "@/components/Manifesto";
-import Cardapio from "@/components/Cardapio";
+import Curso from "@/components/Curso";
 import Clientes from "@/components/Clientes";
 import Footer from "@/components/Footer";
 import Grao from "@/components/Grao";
@@ -17,7 +17,7 @@ export default function Home() {
         <Faixa />
         <Sequencia />
         <Manifesto />
-        <Cardapio />
+        <Curso />
         <Clientes />
       </main>
       <Footer />

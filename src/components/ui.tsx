@@ -8,9 +8,9 @@ export function Arrow({ className = "size-[1em]" }: { className?: string }) {
   );
 }
 
-/** Chama desenhada à mão. A cor vem do `text-*`. */
-export function Chama({ className = "", ...rest }: ComponentProps<"span">) {
-  return <span aria-hidden="true" {...rest} className={`chama ${className}`} />;
+/** Pedra de nascente, o símbolo da Puna. A cor vem do `text-*`. */
+export function Pedra({ className = "", ...rest }: ComponentProps<"span">) {
+  return <span aria-hidden="true" {...rest} className={`pedra ${className}`} />;
 }
 
 /** Rótulo pequeno em mono, caixa alta. */

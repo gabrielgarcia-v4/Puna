@@ -13,26 +13,26 @@ Stack: Vite, React, TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText)
 
 ## Direção visual
 
-"Acabamento de estúdio, atitude de rua": cozinha de restaurante à noite (carvão + luz âmbar), comanda de papel,
-palavra escrita à mão, granulação de filme e um azul cobalto chapado só na vitrine de clientes.
-O símbolo é a chama desenhada à mão (`public/marca/chama.png`), não segue o manual antigo da marca.
+"Acabamento de estúdio, atitude de rua", com um conceito só: **Puna é "nascente" em maori**.
+A água brota da pedra, encontra caminho e chega na rua. Evitar vocabulário de fogo e cozinha: a Puna atende todo tipo de negócio.
+
+- Base: preto `#0a0a0a` e creme `#edd0b6` (Sherwin-Williams SW 6358). Destaque: Classic Blue `#0f4c81` (Pantone 19-4052).
+- O azul é escuro: sobre o preto, só em formas e fundos, nunca em texto.
+- O símbolo é a pedra de nascente desenhada à mão (`public/marca/pedra.png`); não segue o manual antigo da marca.
 
 ## Onde fica cada coisa
 
-- `src/content/site.ts` — todos os textos: sequência, manifesto, cardápio (serviços), clientes e contato.
-- `src/components/` — uma seção por arquivo: Hero, Faixa, Sequencia (corte seco fixado), Manifesto, Cardapio (comandas), Clientes (flipbook), Footer, Grao (granulação).
-- `src/components/ui.tsx` — `Chama` (máscara, cor vem de `text-*`), `Rotulo`, `Arrow`.
-- `src/index.css` — paleta (carvão, papel, chama, brasa, cobalto), fontes (Archivo largo, IBM Plex Mono, Rock Salt) e as "luzes" que fazem as vezes de filmagem.
-- `public/brand/` — arquivos da identidade antiga (não usados no site atual).
-
-## Próximo passo de conteúdo
-
-Os quadros de frase da `Sequencia` passam sobre clipes curtos em `public/midia` (sem som, em loop); as luzes em CSS dão o tom por cima.
-Quando houver filmagem real dos clientes, ela entra ali.
+- `src/content/site.ts`: todos os textos (sequência, manifesto, serviços, clientes e contato).
+- `src/components/`: uma seção por arquivo. Hero, Faixa, Sequencia (corte seco fixado), Manifesto, Curso (serviços como o curso de um rio), Clientes (flipbook), Footer, Grao (granulação).
+- `src/components/Agua.tsx`: a água em WebGL (Hero, primeiro quadro da Sequencia e Footer). Só desenha quando está na tela.
+- `src/components/ui.tsx`: `Pedra` (máscara, cor vem de `text-*`), `Rotulo`, `Arrow`.
+- `src/index.css`: paleta, fontes (Archivo largo, IBM Plex Mono, Rock Salt).
+- `public/midia/`: clipes de 4s sem som e fotos de clientes.
+- `public/brand/`: arquivos da identidade antiga (não usados no site atual).
 
 ## Pendências antes de publicar
 
-- Confirmar com cada cliente se o nome pode aparecer na seção Clientes.
+- Confirmar com cada cliente se o nome e a imagem podem aparecer na seção Clientes.
 
 ## Rodar localmente
 

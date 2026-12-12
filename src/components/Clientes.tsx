@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { clientes } from "@/content/site";
-import { Chama, Rotulo } from "@/components/ui";
+import { Pedra, Rotulo } from "@/components/ui";
 
 const BATIDA = 0.8; // segundos por cliente
 
@@ -35,23 +35,23 @@ export default function Clientes() {
   useGSAP(
     () => {
       gsap.fromTo("[data-nome]", { scale: 0.94 }, { scale: 1, duration: 0.35, ease: "back.out(3)" });
-      gsap.set("[data-selo]", { rotation: gsap.utils.random(-25, 25) });
+      gsap.set("[data-selo]", { rotation: gsap.utils.random(-9, 9) });
     },
     { scope: ref, dependencies: [ativo] },
   );
 
   const c = clientes[ativo];
   return (
-    <section id="clientes" ref={ref} data-claro className="relative flex min-h-svh flex-col bg-papel-claro px-[clamp(18px,3vw,44px)] pt-28 pb-10 text-cobalto">
+    <section id="clientes" ref={ref} data-claro className="relative flex min-h-svh flex-col bg-creme px-[clamp(18px,3vw,44px)] pt-28 pb-10 text-preto">
       <div className="flex items-center justify-between">
-        <Rotulo>Clientes da casa</Rotulo>
+        <Rotulo>Clientes</Rotulo>
         <Rotulo className="tabular-nums">
           {String(ativo + 1).padStart(2, "0")} / {String(clientes.length).padStart(2, "0")}
         </Rotulo>
       </div>
 
-      <div className="relative grid flex-1 place-items-center py-16 text-center" aria-live="polite">
-        <div data-selo aria-hidden="true" className="absolute -translate-y-[8%]">
+      <div className="relative grid flex-1 place-items-center py-8 text-center" aria-live="polite">
+        <div data-selo aria-hidden="true" className="absolute -translate-y-[12%]">
           {/* Todas as fotos ficam montadas (corte instantâneo); só a do cliente ativo aparece. */}
           {clientes.map((cl) =>
             "foto" in cl ? (
@@ -59,18 +59,18 @@ export default function Clientes() {
                 key={cl.slug}
                 src={cl.foto}
                 alt=""
-                className={`h-[min(50vh,440px)] w-auto rounded-[4px] shadow-[0_30px_60px_rgb(18_16_13/0.35)] ${cl.slug === c.slug ? "block" : "hidden"}`}
+                className={`h-[min(44vh,400px)] w-auto rounded-[4px] shadow-[0_30px_60px_rgb(10_10_10/0.35)] ${cl.slug === c.slug ? "block" : "hidden"}`}
               />
             ) : null,
           )}
-          {!("foto" in c) && <Chama className="h-[min(52vh,460px)] text-chama/60" />}
+          {!("foto" in c) && <Pedra className="h-[min(52vh,460px)] text-azul/25" />}
         </div>
-        <div className={`relative ${"foto" in c ? "mt-[min(34vh,300px)]" : ""}`}>
-          <p data-nome className="expandido text-[clamp(30px,8.6vw,150px)] leading-[0.9] uppercase [text-shadow:0_0_1px_var(--color-papel-claro)]">
+        <div className={`relative ${"foto" in c ? "mt-[min(46vh,420px)]" : ""}`}>
+          <p data-nome className="expandido text-[clamp(30px,8.6vw,150px)] leading-[0.9] uppercase [text-shadow:0_0_1px_var(--color-creme)]">
             {c.cliente}
           </p>
-          <p className="mt-6"><span className="inline-block bg-papel-claro px-3 py-1 font-mono text-[13px] tracking-[0.3em] text-carvao uppercase">{c.area}</span></p>
-          <p className="mt-2"><span className="inline-block -rotate-2 bg-papel-claro px-2 font-mao text-[15px] text-brasa">case em breve</span></p>
+          <p className="mt-6"><span className="inline-block bg-creme px-3 py-1 font-mono text-[13px] tracking-[0.3em] text-preto uppercase">{c.area}</span></p>
+          <p className="mt-2"><span className="inline-block -rotate-2 bg-creme px-2 font-mao text-[15px] text-azul">case em breve</span></p>
         </div>
       </div>
 
@@ -90,8 +90,8 @@ export default function Clientes() {
               onBlur={() => setTravado(false)}
               onClick={() => setAtivo(i)}
               data-cliente={cl.slug}
-              className={`rounded-full border border-cobalto px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-200 ${
-                i === ativo ? "bg-cobalto text-papel-claro" : "text-cobalto hover:bg-cobalto/10"
+              className={`rounded-full border border-azul px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-200 ${
+                i === ativo ? "bg-azul text-creme" : "text-azul hover:bg-azul/10"
               }`}
             >
               {cl.cliente}

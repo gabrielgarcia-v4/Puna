@@ -7,47 +7,52 @@ export const contato = {
 };
 
 export const nav = [
-  { href: "#cardapio", label: "Cardápio" },
+  { href: "#servicos", label: "Serviços" },
   { href: "#clientes", label: "Clientes" },
   { href: "#contato", label: "Contato" },
 ];
 
-export const faixa = ["Branding", "Conteúdo", "Performance", "Planejamento"];
+export const faixa = ["Planejamento", "Branding", "Conteúdo", "Performance"];
 
 /*
-  Sequência fixada (inspirada em vídeo de cozinha): frase datilografada, palavra escrita à mão, frase, palavra...
-  `video` é a filmagem atrás da frase (trechos de 4s dos brutos dos clientes, em /public/midia).
-  `luz` é a cor que tinge o vídeo e aparece sozinha enquanto ele carrega. `foco` posiciona o recorte (object-position).
+  Conceito: Puna é "nascente" em maori. A água brota da pedra, encontra caminho e chega na rua.
+  Evitar vocabulário de fogo e de cozinha: a Puna atende todo tipo de negócio.
+
+  Sequência fixada: frase datilografada, palavra escrita à mão, frase, palavra...
+  `video` é a filmagem atrás da frase (trechos de 4s em /public/midia). Sem `video`, o fundo é a água.
+  `foco` posiciona o recorte (object-position).
 */
 export const sequencia = [
-  { tipo: "frase", texto: "antes de virar marca,", luz: "ambar", video: "tempero", foco: "50% 35%" },
+  { tipo: "frase", texto: "tudo nasce em algum lugar." },
+  { tipo: "palavra", texto: "Puna" },
+  { tipo: "frase", texto: "a gente escuta,", video: "escuta", foco: "50% 40%" },
   { tipo: "palavra", texto: "Ideia" },
-  { tipo: "frase", texto: "passa pelo fogo,", luz: "brasa", video: "chapa", foco: "50% 40%" },
-  { tipo: "palavra", texto: "Fogo" },
-  { tipo: "frase", texto: "ganha a rua,", luz: "rua", video: "evento", foco: "50% 45%" },
-  { tipo: "palavra", texto: "Rua" },
-  { tipo: "frase", texto: "e aí vira nome.", luz: "ambar", video: "burger", foco: "30% 25%" },
+  { tipo: "frase", texto: "abre caminho,", video: "caminho", foco: "50% 60%" },
   { tipo: "palavra", texto: "Marca" },
+  { tipo: "frase", texto: "e deixa correr.", video: "corre", foco: "50% 40%" },
+  { tipo: "palavra", texto: "Rua" },
 ] as const;
 
 export const manifesto = {
-  titulo: ["Acabamento", "de estúdio."],
-  mao: "atitude de rua.",
+  verbete: { palavra: "puna", origem: "maori", sentidos: ["nascente; onde a água sai da terra.", "brotar, correr."] },
+  titulo: ["Toda marca", "tem nascente."],
+  mao: "a gente faz correr.",
   texto:
-    "A Puna é um estúdio criativo de Porto Alegre. Marca, conteúdo e performance para negócio de verdade: barbearia, café, hamburgueria, time, evento. Capricho de cozinha estrelada, pé no chão da esquina.",
+    "A Puna é um estúdio criativo de Porto Alegre. Antes de criar, a gente procura de onde a marca vem. Depois abre caminho com planejamento, branding, conteúdo e performance, para qualquer negócio que tenha verdade na origem.",
 };
 
+// O curso da água: cada serviço é um trecho, da nascente à foz.
 export const servicos = [
-  { nome: "Branding", frase: "Cara própria, do logo ao tom de voz.", itens: ["Posicionamento", "Identidade visual", "Tom de voz"] },
-  { nome: "Conteúdo", frase: "Vídeo e social com gente de verdade.", itens: ["Reels e vídeo", "Social media", "Design"] },
-  { nome: "Performance", frase: "Atenção que vira resultado.", itens: ["Mídia paga", "Funil e CRM", "Relatórios"] },
-  { nome: "Planejamento", frase: "O mapa antes do movimento.", itens: ["Diagnóstico", "Benchmarking", "Playbooks"] },
+  { nome: "Planejamento", trecho: "Nascente", frase: "Achar de onde a marca vem.", itens: ["Diagnóstico", "Benchmarking", "Playbooks"] },
+  { nome: "Branding", trecho: "Leito", frase: "Dar forma ao caminho.", itens: ["Posicionamento", "Identidade visual", "Tom de voz"] },
+  { nome: "Conteúdo", trecho: "Correnteza", frase: "Ganhar movimento todo dia.", itens: ["Reels e vídeo", "Social media", "Design"] },
+  { nome: "Performance", trecho: "Foz", frase: "Chegar em quem importa.", itens: ["Mídia paga", "Funil e CRM", "Relatórios"] },
 ] as const;
 
 // TODO antes de publicar: confirmar com cada cliente se o nome pode aparecer no site.
 // `area` é o segmento do cliente. `foto` (opcional) aparece no flipbook. `slug` reserva o endereço da página de cada cliente (ex.: /clientes/fr-consorcio).
 export const clientes = [
-  { cliente: "FR Consórcio", slug: "fr-consorcio", area: "Consórcio" },
+  { cliente: "FR Consórcio", slug: "fr-consorcio", area: "Consórcio", foto: "/midia/cliente-fr-consorcio.webp" },
   { cliente: "Casamentos", slug: "casamentos", area: "Eventos" },
   { cliente: "Brasamind", slug: "brasamind", area: "Evento de networking", foto: "/midia/cliente-brasamind.webp" },
   { cliente: "AXEN Gestão", slug: "axen-gestao", area: "Contabilidade", foto: "/midia/cliente-axen-gestao.webp" },

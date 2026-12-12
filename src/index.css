@@ -2,19 +2,14 @@
 @import "lenis/dist/lenis.css";
 
 /*
-  Direção: acabamento de estúdio, atitude de rua.
-  Cozinha à noite (carvão), luz de golden hour (chama/âmbar), papel de comanda,
-  um azul cobalto chapado de streetwear só na vitrine de clientes.
+  Direção: acabamento de estúdio, atitude de rua. Conceito: Puna = nascente (maori).
+  Base: preto e creme (Sherwin-Williams SW 6358). Destaque: Classic Blue (Pantone 19-4052).
+  O azul é escuro: sobre o preto, só em formas e fundos, nunca em texto.
 */
 @theme {
-  --color-carvao: #12100d;
-  --color-fumaca: #1d1a16;
-  --color-cinza: #8d8577;
-  --color-papel: #efe6d2;
-  --color-papel-claro: #f7f1e3;
-  --color-chama: #f3d34a;
-  --color-brasa: #e4572e;
-  --color-cobalto: #2f3bd8;
+  --color-preto: #0a0a0a;
+  --color-creme: #edd0b6;
+  --color-azul: #0f4c81;
 
   --font-display: "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -22,22 +17,22 @@
 }
 
 html {
-  background: var(--color-carvao);
+  background: var(--color-preto);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
 }
 
 body {
-  background: var(--color-carvao);
-  color: var(--color-papel);
+  background: var(--color-preto);
+  color: var(--color-creme);
   font-family: var(--font-display);
   overflow-x: clip;
 }
 
 ::selection {
-  color: var(--color-carvao);
-  background: var(--color-chama);
+  color: var(--color-creme);
+  background: var(--color-azul);
 }
 
 /* Títulos largos, de camiseta de rua. */
@@ -48,13 +43,18 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Símbolo da chama desenhado à mão: máscara que herda a cor do texto. */
-.chama {
+/* Pedra de nascente, desenhada à mão: máscara que herda a cor do texto. */
+.pedra {
   display: block;
   background-color: currentColor;
-  -webkit-mask: url("/marca/chama.png") center / contain no-repeat;
-  mask: url("/marca/chama.png") center / contain no-repeat;
+  -webkit-mask: url("/marca/pedra.png") center / contain no-repeat;
+  mask: url("/marca/pedra.png") center / contain no-repeat;
   aspect-ratio: 813 / 1352;
+}
+/* Água subindo pelos sulcos da pedra (a posição é animada com GSAP). */
+.pedra-viva {
+  --agua: color-mix(in oklab, var(--color-azul) 78%, var(--color-creme));
+  background: linear-gradient(0deg, currentColor 0 38%, var(--agua) 48% 52%, currentColor 62% 100%) 0 0 / 100% 300%;
 }
 
 /* Granulação de filme por cima de tudo. */
@@ -62,37 +62,11 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* "Frames" de cinema: luz de cozinha no lugar da filmagem, até chegarem os vídeos. */
-.luz-ambar {
+/* Fundo dos quadros de vídeo. */
+.luz {
   background:
-    radial-gradient(60% 55% at 22% 18%, rgb(255 214 140 / 0.95), rgb(236 150 60 / 0.6) 30%, transparent 62%),
-    radial-gradient(80% 70% at 80% 100%, rgb(120 52 18 / 0.85), transparent 70%),
-    linear-gradient(160deg, #6b3a14, #1e130b 70%);
-}
-.luz-brasa {
-  background:
-    radial-gradient(55% 50% at 50% 92%, rgb(255 140 60 / 0.95), rgb(214 70 30 / 0.7) 32%, transparent 66%),
-    radial-gradient(70% 60% at 15% 10%, rgb(90 30 14 / 0.8), transparent 70%),
-    linear-gradient(180deg, #1a0d08, #3a140a 80%);
-}
-.luz-rua {
-  background:
-    radial-gradient(45% 40% at 78% 22%, rgb(90 110 255 / 0.9), rgb(47 59 216 / 0.55) 35%, transparent 65%),
-    radial-gradient(35% 30% at 20% 80%, rgb(228 87 46 / 0.55), transparent 70%),
-    linear-gradient(200deg, #10153d, #0b0b14 70%);
-}
-/* Persiana da janela da cozinha. */
-.persiana {
-  background: repeating-linear-gradient(100deg, rgb(255 230 180 / 0.12) 0 18px, transparent 18px 46px);
-}
-
-/* Comanda com borda serrilhada embaixo. */
-.comanda {
-  --dente: 9px;
-  -webkit-mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dente)) 100%;
-  mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--dente)) 100%;
+    radial-gradient(60% 55% at 50% 50%, rgb(15 76 129 / 0.8), transparent 70%),
+    var(--color-preto);
 }
 
 /* Sequência fixada: sem movimento reduzido, os quadros viram uma lista comum. */

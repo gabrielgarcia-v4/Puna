@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { faixa } from "@/content/site";
-import { Chama } from "@/components/ui";
+import { Pedra } from "@/components/ui";
 
-/** Faixa amarela de comanda/fita: corre para o lado e acelera com a rolagem. */
+/** Faixa azul: corre para o lado e acelera com a rolagem. */
 export default function Faixa() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -26,14 +26,14 @@ export default function Faixa() {
   const itens = [...faixa, ...faixa, ...faixa];
   return (
     <div ref={ref} className="relative z-10 -my-4 overflow-hidden py-4" aria-hidden="true">
-      <div className="-ml-[3vw] w-[106vw] -rotate-[1.2deg] overflow-hidden bg-chama py-3 text-carvao">
+      <div className="-ml-[3vw] w-[106vw] -rotate-[1.2deg] overflow-hidden bg-azul py-3 text-creme">
       <div data-trilho className="flex w-max">
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
             {itens.map((f, i) => (
               <span key={i} className="flex items-center gap-6 pr-6 font-mono text-[13px] font-medium tracking-[0.25em] uppercase">
                 {f}
-                <Chama className="h-4 text-brasa" />
+                <Pedra className="h-4" />
               </span>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { nav } from "@/content/site";
-import { Chama } from "@/components/ui";
+import { Pedra } from "@/components/ui";
 
 function useHoraPoa() {
   const fmt = () =>
@@ -18,7 +18,7 @@ export default function Header() {
   const ref = useRef<HTMLElement>(null);
   const hora = useHoraPoa();
 
-  // Sobre seções claras ([data-claro]) o header vira carvão.
+  // Sobre seções claras ([data-claro]) o header vira preto.
   useGSAP(() => {
     document.querySelectorAll("[data-claro]").forEach((sec) => {
       ScrollTrigger.create({ trigger: sec, start: "top 36px", end: "bottom 36px", toggleClass: { targets: ref.current, className: "is-claro" }, refreshPriority: -1 });
@@ -28,10 +28,10 @@ export default function Header() {
   return (
     <header
       ref={ref}
-      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[clamp(18px,3vw,44px)] py-5 text-papel transition-colors duration-300 [&.is-claro]:text-carvao"
+      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[clamp(18px,3vw,44px)] py-5 text-creme transition-colors duration-300 [&.is-claro]:text-preto"
     >
       <a href="#topo" className="flex items-center gap-2.5" aria-label="Puna Studios, início">
-        <Chama className="h-7 text-chama [.is-claro_&]:text-brasa" />
+        <Pedra className="h-7 [.is-claro_&]:text-azul" />
         <span className="expandido text-[15px] tracking-[0.02em] uppercase">Puna Studios</span>
       </a>
 
@@ -45,7 +45,7 @@ export default function Header() {
           Contato
         </a>
         <span className="hidden items-center gap-2 opacity-60 md:flex">
-          <span className="size-1.5 rounded-full bg-brasa" />
+          <span className="size-1.5 rounded-full bg-azul ring-1 ring-current" />
           POA {hora}
         </span>
       </nav>
