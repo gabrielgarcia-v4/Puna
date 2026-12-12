@@ -2,14 +2,13 @@
 @import "lenis/dist/lenis.css";
 
 /*
-  Direção: brutalismo de estúdio, atitude de rua. Conceito: Puna = nascente (maori).
-  Blocos chapados, linhas de 2px, cantos retos. Sem sombra, sem brilho, sem degradê suave.
+  Direção: acabamento de estúdio, atitude de rua. Conceito: Puna = nascente (maori).
   Base: preto e off-white. Destaque: Classic Blue (Pantone 19-4052).
   O azul é escuro: sobre o preto, só em formas e fundos, nunca em texto.
 */
 @theme {
   --color-preto: #0a0a0a;
-  --color-branco: #f3f0e8;
+  --color-offwhite: #f3f0e8;
   --color-azul: #0f4c81;
 
   --font-display: "Archivo", system-ui, sans-serif;
@@ -26,13 +25,13 @@ html {
 
 body {
   background: var(--color-preto);
-  color: var(--color-branco);
+  color: var(--color-offwhite);
   font-family: var(--font-display);
   overflow-x: clip;
 }
 
 ::selection {
-  color: var(--color-branco);
+  color: var(--color-offwhite);
   background: var(--color-azul);
 }
 
@@ -52,14 +51,27 @@ body {
   mask: url("/marca/pedra.png") center / contain no-repeat;
   aspect-ratio: 813 / 1352;
 }
-/* Água subindo pelos sulcos da pedra: faixa azul de corte seco (a posição é animada com GSAP). */
+/* Água subindo pelos sulcos da pedra (a posição é animada com GSAP). */
 .pedra-viva {
-  background: linear-gradient(0deg, currentColor 0 40%, var(--color-azul) 40% 60%, currentColor 60% 100%) 0 0 / 100% 300%;
+  --agua: color-mix(in oklab, var(--color-azul) 78%, var(--color-offwhite));
+  background: linear-gradient(0deg, currentColor 0 38%, var(--agua) 48% 52%, currentColor 62% 100%) 0 0 / 100% 300%;
 }
 
 /* Granulação de filme por cima de tudo. */
 .grao {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Clarão azul parado atrás da pedra (Hero, primeiro quadro da Sequencia e Footer). */
+.clarao {
+  background: radial-gradient(circle, rgb(15 76 129 / 0.85), rgb(15 76 129 / 0.35) 36%, transparent 68%);
+}
+
+/* Fundo dos quadros de vídeo. */
+.luz {
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgb(15 76 129 / 0.8), transparent 70%),
+    var(--color-preto);
 }
 
 /* Sequência fixada: sem movimento reduzido, os quadros viram uma lista comum. */

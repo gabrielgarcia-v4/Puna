@@ -19,7 +19,7 @@ export const faixa = ["Planejamento", "Branding", "Conteúdo", "Performance"];
   Evitar vocabulário de fogo e de cozinha: a Puna atende todo tipo de negócio.
 
   Sequência fixada: frase datilografada, palavra escrita à mão, frase, palavra...
-  `video` é a filmagem atrás da frase (trechos de 4s em /public/midia). Sem `video`, o fundo é azul chapado com a pedra.
+  `video` é a filmagem atrás da frase (trechos de 4s em /public/midia). Sem `video`, o fundo é o clarão azul.
   `foco` posiciona o recorte (object-position).
 */
 export const sequencia = [
