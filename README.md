@@ -27,7 +27,7 @@ O símbolo é a chama desenhada à mão (`public/marca/chama.png`), não segue o
 
 ## Próximo passo de conteúdo
 
-Os quadros de frase da `Sequencia` usam luz em CSS (`luz-ambar`, `luz-brasa`, `luz-rua`) no lugar de vídeo.
+Os quadros de frase da `Sequencia` passam sobre clipes curtos em `public/midia` (sem som, em loop); as luzes em CSS dão o tom por cima.
 Quando houver filmagem real dos clientes, ela entra ali.
 
 ## Pendências antes de publicar
@@ -44,5 +44,6 @@ npm run dev
 ## Publicação
 
 Hospedado na Vercel, conectado a este repositório: cada push na `main` publica sozinho.
+A versão 2 fica no branch `v2` e publica em v2.studiopuna.com (projeto `puna-v2` na Vercel).
 `vercel.json` faz todos os endereços (ex.: `/clientes/bux-coffee`) abrirem o site, para as futuras páginas de cliente.
 Domínio comprado na Hostinger, apontado para a Vercel pelo DNS.
