@@ -18,7 +18,7 @@ export default function Header() {
   const ref = useRef<HTMLElement>(null);
   const hora = useHoraPoa();
 
-  // Sobre seções claras ([data-claro]) o header vira preto.
+  // Sobre seções claras ([data-claro]) o header vira preto. Já nasce assim porque a abertura é clara.
   useGSAP(() => {
     document.querySelectorAll("[data-claro]").forEach((sec) => {
       ScrollTrigger.create({ trigger: sec, start: "top 36px", end: "bottom 36px", toggleClass: { targets: ref.current, className: "is-claro" }, refreshPriority: -1 });
@@ -28,7 +28,7 @@ export default function Header() {
   return (
     <header
       ref={ref}
-      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[clamp(18px,3vw,44px)] py-5 text-offwhite transition-colors duration-300 [&.is-claro]:text-preto"
+      className="is-claro fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[clamp(18px,3vw,44px)] py-5 text-offwhite transition-colors duration-300 [&.is-claro]:text-preto"
     >
       <a href="#topo" className="flex items-center gap-2.5" aria-label="Puna Studios, início">
         <Pedra className="h-7 [.is-claro_&]:text-azul" />
