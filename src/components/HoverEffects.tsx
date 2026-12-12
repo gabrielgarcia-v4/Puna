@@ -14,6 +14,8 @@ const effects: Record<string, Build> = {
       .timeline({ paused: true })
       .to(el, { scale: 1.025, duration: 0.45, ease: "power3.out" })
       .to(el.querySelector("[data-hover-arrow]"), { rotation: -28, duration: 0.45, ease: "power3.out" }, 0),
+  // bloco brutalista: só a seta anda
+  bloco: (el) => gsap.timeline({ paused: true }).to(el.querySelector("[data-hover-arrow]"), { x: 18, duration: 0.3, ease: "power3.out" }),
   // cards de imagem: zoom leve + botão "+" girando
   card: (el) =>
     gsap

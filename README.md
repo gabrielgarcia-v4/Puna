@@ -13,18 +13,17 @@ Stack: Vite, React, TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText)
 
 ## Direção visual
 
-"Acabamento de estúdio, atitude de rua", com um conceito só: **Puna é "nascente" em maori**.
+Brutalismo de estúdio, atitude de rua (blocos chapados, linhas de 2px, cantos retos, sem sombra nem brilho), com um conceito só: **Puna é "nascente" em maori**.
 A água brota da pedra, encontra caminho e chega na rua. Evitar vocabulário de fogo e cozinha: a Puna atende todo tipo de negócio.
 
-- Base: preto `#0a0a0a` e creme `#edd0b6` (Sherwin-Williams SW 6358). Destaque: Classic Blue `#0f4c81` (Pantone 19-4052).
+- Base: preto `#0a0a0a` e off-white `#f3f0e8`. Destaque: Classic Blue `#0f4c81` (Pantone 19-4052).
 - O azul é escuro: sobre o preto, só em formas e fundos, nunca em texto.
 - O símbolo é a pedra de nascente desenhada à mão (`public/marca/pedra.png`); não segue o manual antigo da marca.
 
 ## Onde fica cada coisa
 
 - `src/content/site.ts`: todos os textos (sequência, manifesto, serviços, clientes e contato).
-- `src/components/`: uma seção por arquivo. Hero, Faixa, Sequencia (corte seco fixado), Manifesto, Curso (serviços como o curso de um rio), Clientes (flipbook), Footer, Grao (granulação).
-- `src/components/Agua.tsx`: a água em WebGL (Hero, primeiro quadro da Sequencia e Footer). Só desenha quando está na tela.
+- `src/components/`: uma seção por arquivo. Hero, Faixa, Sequencia (corte seco fixado), Manifesto, Curso (serviços que enchem de azul, da nascente à foz), Clientes (flipbook), Footer, Grao (granulação).
 - `src/components/ui.tsx`: `Pedra` (máscara, cor vem de `text-*`), `Rotulo`, `Arrow`.
 - `src/index.css`: paleta, fontes (Archivo largo, IBM Plex Mono, Rock Salt).
 - `public/midia/`: clipes de 4s sem som e fotos de clientes.

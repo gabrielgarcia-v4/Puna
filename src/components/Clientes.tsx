@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { clientes } from "@/content/site";
-import { Pedra, Rotulo } from "@/components/ui";
+import { Pedra } from "@/components/ui";
 
 const BATIDA = 0.8; // segundos por cliente
 
@@ -31,50 +31,48 @@ export default function Clientes() {
     };
   }, [visivel, travado]);
 
-  // Pequeno "soco" a cada troca.
+  // Tranco seco a cada troca.
   useGSAP(
     () => {
-      gsap.fromTo("[data-nome]", { scale: 0.94 }, { scale: 1, duration: 0.35, ease: "back.out(3)" });
-      gsap.set("[data-selo]", { rotation: gsap.utils.random(-9, 9) });
+      gsap.fromTo("[data-nome]", { x: -18 }, { x: 0, duration: 0.18, ease: "steps(3)" });
     },
     { scope: ref, dependencies: [ativo] },
   );
 
   const c = clientes[ativo];
   return (
-    <section id="clientes" ref={ref} data-claro className="relative flex min-h-svh flex-col bg-creme px-[clamp(18px,3vw,44px)] pt-28 pb-10 text-preto">
-      <div className="flex items-center justify-between">
-        <Rotulo>Clientes</Rotulo>
-        <Rotulo className="tabular-nums">
-          {String(ativo + 1).padStart(2, "0")} / {String(clientes.length).padStart(2, "0")}
-        </Rotulo>
-      </div>
-
-      <div className="relative grid flex-1 place-items-center py-8 text-center" aria-live="polite">
-        <div data-selo aria-hidden="true" className="absolute -translate-y-[12%]">
-          {/* Todas as fotos ficam montadas (corte instantâneo); só a do cliente ativo aparece. */}
+    <section id="clientes" ref={ref} className="flex min-h-svh flex-col bg-branco pt-14 text-preto">
+      <div className="grid flex-1 md:grid-cols-12" aria-live="polite">
+        {/* Todas as fotos ficam montadas (corte instantâneo); só a do cliente ativo aparece. */}
+        <div className="relative h-[46svh] overflow-hidden border-preto bg-azul max-md:border-b-2 md:col-span-4 md:h-auto md:border-r-2">
           {clientes.map((cl) =>
             "foto" in cl ? (
-              <img
-                key={cl.slug}
-                src={cl.foto}
-                alt=""
-                className={`h-[min(44vh,400px)] w-auto rounded-[4px] shadow-[0_30px_60px_rgb(10_10_10/0.35)] ${cl.slug === c.slug ? "block" : "hidden"}`}
-              />
+              <img key={cl.slug} src={cl.foto} alt="" className={`absolute inset-0 size-full object-cover object-[50%_30%] ${cl.slug === c.slug ? "" : "invisible"}`} />
             ) : null,
           )}
-          {!("foto" in c) && <Pedra className="h-[min(52vh,460px)] text-azul/25" />}
+          {!("foto" in c) && <Pedra className="absolute top-1/2 left-1/2 h-[82%] -translate-x-1/2 -translate-y-1/2 text-branco" />}
         </div>
-        <div className={`relative ${"foto" in c ? "mt-[min(46vh,420px)]" : ""}`}>
-          <p data-nome className="expandido text-[clamp(30px,8.6vw,150px)] leading-[0.9] uppercase [text-shadow:0_0_1px_var(--color-creme)]">
-            {c.cliente}
+
+        <div className="flex flex-col justify-between gap-8 p-[clamp(16px,2.4vw,36px)] md:col-span-8">
+          <p className="flex justify-between font-mono text-[14px]">
+            <span>Clientes</span>
+            <span className="tabular-nums">
+              {String(ativo + 1).padStart(2, "0")} / {String(clientes.length).padStart(2, "0")}
+            </span>
           </p>
-          <p className="mt-6"><span className="inline-block bg-creme px-3 py-1 font-mono text-[13px] tracking-[0.3em] text-preto uppercase">{c.area}</span></p>
-          <p className="mt-2"><span className="inline-block -rotate-2 bg-creme px-2 font-mao text-[15px] text-azul">case em breve</span></p>
+          <div className="flex min-h-[8.5rem] flex-col justify-end md:min-h-[20vw]">
+            <p data-nome className="expandido text-[clamp(34px,7vw,134px)] leading-[0.88] uppercase">
+              {c.cliente}
+            </p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-5 font-mono text-[clamp(14px,1.25vw,19px)]">
+              {c.area}
+              <span className="font-mao text-azul">case em breve</span>
+            </p>
+          </div>
         </div>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-2" onMouseLeave={() => setTravado(false)}>
+      <ul className="grid grid-cols-3 gap-0.5 border-y-2 border-preto bg-preto lg:grid-cols-9" onMouseLeave={() => setTravado(false)}>
         {clientes.map((cl, i) => (
           <li key={cl.slug}>
             <button
@@ -90,8 +88,8 @@ export default function Clientes() {
               onBlur={() => setTravado(false)}
               onClick={() => setAtivo(i)}
               data-cliente={cl.slug}
-              className={`rounded-full border border-azul px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-200 ${
-                i === ativo ? "bg-azul text-creme" : "text-azul hover:bg-azul/10"
+              className={`flex h-full min-h-14 w-full items-end p-2.5 text-left font-mono text-[12px] leading-tight font-medium ${
+                i === ativo ? "bg-azul text-branco" : "bg-branco text-preto"
               }`}
             >
               {cl.cliente}
