@@ -49,9 +49,9 @@ export default function Manifesto() {
 
       <div className="mt-[clamp(56px,7vw,110px)] grid gap-10 md:grid-cols-12">
         <dl className="border-t border-preto/25 pt-5 md:col-span-4">
-          <dt className="flex items-baseline gap-4">
+          <dt className="flex items-baseline gap-3">
             <span className="expandido text-[clamp(28px,3vw,48px)] leading-none">{manifesto.verbete.palavra}</span>
-            <Rotulo className="text-azul">{manifesto.verbete.origem}</Rotulo>
+            <Rotulo className="text-azul">· {manifesto.verbete.origem}</Rotulo>
           </dt>
           {manifesto.verbete.sentidos.map((s, i) => (
             <dd key={s} className="mt-3 flex gap-3 font-mono text-[clamp(14px,1.15vw,17px)] leading-normal">

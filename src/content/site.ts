@@ -33,7 +33,16 @@ export const sequencia = [
 ] as const;
 
 export const manifesto = {
-  verbete: { palavra: "puna", origem: "maori", sentidos: ["nascente; onde a água sai da terra.", "brotar, correr."] },
+  verbete: {
+    palavra: "puna",
+    origem: "maori",
+    sentidos: [
+      "nascente, fonte, olho-d'água; onde a água sai da terra.",
+      "poço, lagoa; água que se junta e abastece o que está em volta.",
+      "brotar, jorrar, fluir.",
+      "fig. origem e abundância; aquilo que vem de dentro e transborda.",
+    ],
+  },
   titulo: ["A gente acha", "a fonte."],
   mao: "e faz fluir.",
   texto:
