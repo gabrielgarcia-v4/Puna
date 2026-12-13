@@ -35,9 +35,9 @@ export const sequencia = [
 export const manifesto = {
   verbete: { palavra: "puna", origem: "maori", sentidos: ["nascente; onde a água sai da terra.", "brotar, correr."] },
   titulo: ["A gente acha", "a fonte."],
-  mao: "e ela faz fluir.",
+  mao: "e faz fluir.",
   texto:
-    "A Puna é um estúdio criativo de Porto Alegre. Planejamento, branding, conteúdo e performance, para qualquer negócio que tenha verdade na origem.",
+    "A Puna é um estúdio criativo de Porto Alegre. Antes de criar, a gente procura de onde a marca vem. Depois abre caminho com planejamento, branding, conteúdo e performance, para qualquer negócio que tenha verdade na origem.",
 };
 
 // O curso da água: cada serviço é um trecho, da nascente à foz.

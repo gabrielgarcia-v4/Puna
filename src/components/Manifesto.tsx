@@ -41,7 +41,7 @@ export default function Manifesto() {
         </h2>
         <p
           data-mao
-          className="relative mt-2 -rotate-[4deg] font-mao text-[clamp(24px,5vw,92px)] sm:ml-[clamp(0px,18vw,320px)] sm:w-max leading-[1.2] text-azul"
+          className="relative mt-2 -rotate-[4deg] font-mao text-[clamp(24px,5vw,92px)] sm:ml-[clamp(0px,18vw,320px)] sm:w-max leading-[1.2] [word-spacing:0.3em] text-azul"
         >
           {manifesto.mao}
         </p>
