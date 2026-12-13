@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { sequencia } from "@/content/site";
-import { Rotulo } from "@/components/ui";
+import { Pedra, Rotulo } from "@/components/ui";
 
 /**
  * Corte seco, quadro a quadro, conforme rola: frase datilografada sobre "filmagem",
- * depois tela off-white com uma palavra escrita à mão em azul. A primeira frase entra sobre o clarão azul.
+ * depois tela off-white com "Puna." escrito à mão em azul e a frase final no preto, com a pedra.
  */
 export default function Sequencia() {
   const ref = useRef<HTMLElement>(null);
@@ -37,7 +37,14 @@ export default function Sequencia() {
               contador.textContent = `${String(n).padStart(2, "0")} / ${String(quadros.length).padStart(2, "0")}`;
               // Nas cartelas off-white o header e o monitor ficam escuros.
               const claro = sequencia[n - 1].tipo === "palavra";
-              header?.classList.toggle("is-claro", self.isActive && claro);
+              // No próximo tick, depois dos outros gatilhos: num salto rápido, vale a seção que ficou embaixo do header.
+              gsap.delayedCall(0, () => {
+                const sobreClaro = [...document.querySelectorAll("[data-claro]")].some((sec) => {
+                  const r = sec.getBoundingClientRect();
+                  return r.top <= 36 && r.bottom > 36;
+                });
+                header?.classList.toggle("is-claro", self.isActive ? claro : sobreClaro);
+              });
               ref.current!.classList.toggle("is-claro", claro);
               // Só o vídeo do quadro na tela toca.
               quadros.forEach((qd, k) => {
@@ -59,7 +66,7 @@ export default function Sequencia() {
           const frase = quadro.querySelector("[data-frase]");
           const palavra = quadro.querySelector("[data-palavra]");
           const luz = quadro.querySelector("[data-luz]");
-          if (frase) tl.fromTo(frase, { letterSpacing: "0.95em" }, { letterSpacing: "0.5em", duration: 1 }, ini);
+          if (frase) tl.fromTo(frase, { letterSpacing: "0.42em" }, { letterSpacing: "0.2em", duration: 1 }, ini);
           if (luz) tl.fromTo(luz, { xPercent: -4, scale: 1.12 }, { xPercent: 4, scale: 1.04, duration: 1 }, ini);
           if (palavra) tl.fromTo(palavra, { scale: 1.12, rotate: -3 }, { scale: 1, rotate: 0, duration: 1 }, ini);
         });
@@ -69,7 +76,7 @@ export default function Sequencia() {
   );
 
   return (
-    <section ref={ref} aria-label="Do pensamento à marca" className="seq-palco relative h-svh overflow-hidden bg-preto">
+    <section ref={ref} aria-label="Manifesto da Puna" className="seq-palco relative h-svh overflow-hidden bg-preto">
       {sequencia.map((item, i) =>
         item.tipo === "frase" ? (
           <div key={i} data-quadro className="seq-quadro absolute inset-0 grid place-items-center overflow-hidden">
@@ -92,19 +99,22 @@ export default function Sequencia() {
                     preload="metadata"
                     aria-hidden="true"
                   />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_44%,rgb(0_0_0/0.65)_68%,transparent_92%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(0_0_0/0.8)_66%,rgb(0_0_0/0.75)_76%,transparent_98%)]" />
                 </div>
               </>
-            ) : (
-              <div className="clarao absolute top-1/2 left-1/2 size-[min(150vw,1200px)] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-            )}
+            ) : null}
             <div className="absolute inset-x-0 top-0 h-[8vh] bg-black" />
             <div className="absolute inset-x-0 bottom-0 h-[8vh] bg-black" />
             <p
               data-frase
-              className={`relative px-6 text-center font-mono text-[clamp(14px,1.7vw,24px)] tracking-[0.5em] text-offwhite lowercase [text-shadow:0_1px_3px_rgb(0_0_0/0.9),0_0_24px_rgb(0_0_0/0.7)] ${"video" in item ? "top-[18vh]" : ""}`}
+              className={`relative flex flex-col items-center px-4 text-center font-mono font-medium text-[clamp(16px,1.9vw,28px)] leading-[1.5] tracking-[0.2em] text-offwhite [text-shadow:0_1px_3px_rgb(0_0_0/0.9),0_0_24px_rgb(0_0_0/0.7)] ${"video" in item ? "top-[18vh]" : ""}`}
             >
-              {item.texto}
+              {!("video" in item) && <Pedra className="mb-[5vh] h-[min(30vh,280px)]" />}
+              {item.linhas.map((l) => (
+                <span key={l} className="block whitespace-nowrap">
+                  {l}{" "}
+                </span>
+              ))}
             </p>
           </div>
         ) : (

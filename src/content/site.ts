@@ -6,6 +6,8 @@ export const contato = {
   instagram: "https://www.instagram.com/punastudios/",
 };
 
+export const abertura = "Criando movimento";
+
 export const nav = [
   { href: "#servicos", label: "Serviços" },
   { href: "#clientes", label: "Clientes" },
@@ -18,19 +20,16 @@ export const faixa = ["Planejamento", "Branding", "Conteúdo", "Performance"];
   Conceito: Puna é "nascente" em maori. A água brota da pedra, encontra caminho e chega na rua.
   Evitar vocabulário de fogo e de cozinha: a Puna atende todo tipo de negócio.
 
-  Sequência fixada: frase datilografada, palavra escrita à mão, frase, palavra...
-  `video` é a filmagem atrás da frase (trechos de 4s em /public/midia). Sem `video`, o fundo é o clarão azul.
+  Sequência fixada (manifesto). `linhas` são as quebras da frase datilografada; `palavra` é escrita à mão.
+  `video` é a filmagem atrás da frase (trechos curtos em /public/midia). Sem `video`, a frase fecha no preto com a pedra.
   `foco` posiciona o recorte (object-position).
 */
 export const sequencia = [
-  { tipo: "frase", texto: "tudo nasce em algum lugar." },
-  { tipo: "palavra", texto: "Puna" },
-  { tipo: "frase", texto: "a gente escuta,", video: "escuta", foco: "50% 40%" },
-  { tipo: "palavra", texto: "Ideia" },
-  { tipo: "frase", texto: "abre caminho,", video: "caminho", foco: "50% 60%" },
-  { tipo: "palavra", texto: "Marca" },
-  { tipo: "frase", texto: "e deixa correr.", video: "corre", foco: "50% 40%" },
-  { tipo: "palavra", texto: "Rua" },
+  { tipo: "frase", linhas: ["Algumas marcas", "encontram campanhas."], video: "escuta", foco: "50% 40%" },
+  { tipo: "frase", linhas: ["Outras encontram", "tendências."], video: "caminho", foco: "50% 60%" },
+  { tipo: "frase", linhas: ["As grandes encontram", "sua fonte."], video: "corre", foco: "50% 40%" },
+  { tipo: "palavra", texto: "Puna." },
+  { tipo: "frase", linhas: ["Onde grandes", "marcas nascem."] },
 ] as const;
 
 export const manifesto = {

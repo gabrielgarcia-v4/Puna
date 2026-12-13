@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { faixa } from "@/content/site";
+import { abertura, faixa } from "@/content/site";
 import { Pedra, Rotulo } from "@/components/ui";
 
 export default function Hero() {
@@ -40,34 +40,34 @@ export default function Hero() {
   );
 
   return (
-    <section id="topo" ref={ref} data-claro className="relative h-svh min-h-[600px] overflow-hidden bg-offwhite text-preto">
-      <p
-        data-maquina
-        className="absolute top-[17%] left-1/2 w-max max-w-[92vw] -translate-x-1/2 text-center font-mono text-[clamp(11px,1vw,14px)] tracking-[0.55em] text-preto/80 lowercase"
-      >
-        da nascente pra rua.
-      </p>
+    <section id="topo" ref={ref} data-claro className="relative h-svh min-h-[560px] overflow-hidden [--puna:min(25.5vw,58svh)] bg-offwhite text-preto">
+      {/* Tudo acima do PUNA: a pedra ocupa o que sobra, sem encostar nas letras em telas largas e baixas. */}
+      <div className="absolute inset-x-0 top-16 bottom-[calc(var(--puna)*0.8)] flex flex-col items-center justify-center gap-[clamp(18px,3svh,32px)]">
+        <p data-maquina className="pl-[0.45em] text-center font-mono text-[clamp(11px,1vw,14px)] tracking-[0.45em] text-preto/80">
+          {abertura}
+        </p>
 
-      <div data-pedra-wrap className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <Pedra data-pedra="" className="pedra-viva h-[min(44vh,400px)] text-preto" />
-      </div>
+        <div data-pedra-wrap>
+          <Pedra data-pedra="" className="pedra-viva h-[min(44svh,400px,calc(100svh-var(--puna)*0.8-170px))]" />
+        </div>
 
-      <ul data-lado className="absolute top-1/2 left-[clamp(18px,3vw,44px)] hidden -translate-y-1/2 flex-col gap-2 text-preto/65 md:flex">
-        {faixa.map((f) => (
-          <li key={f}>
-            <Rotulo>{f}</Rotulo>
-          </li>
-        ))}
-      </ul>
-      <div data-lado className="absolute top-1/2 right-[clamp(18px,3vw,44px)] hidden -translate-y-1/2 flex-col items-end gap-2 text-preto/65 md:flex">
-        <Rotulo>Estúdio criativo</Rotulo>
-        <Rotulo>Porto Alegre · RS</Rotulo>
-        <Rotulo className="mt-4 text-preto">Role ↓</Rotulo>
+        <ul data-lado className="absolute top-1/2 left-[clamp(18px,3vw,44px)] hidden -translate-y-1/2 flex-col gap-2 text-preto/65 md:flex">
+          {faixa.map((f) => (
+            <li key={f}>
+              <Rotulo>{f}</Rotulo>
+            </li>
+          ))}
+        </ul>
+        <div data-lado className="absolute top-1/2 right-[clamp(18px,3vw,44px)] hidden -translate-y-1/2 flex-col items-end gap-2 text-preto/65 md:flex">
+          <Rotulo>Estúdio criativo</Rotulo>
+          <Rotulo>Porto Alegre · RS</Rotulo>
+          <Rotulo className="mt-4 text-preto">Role ↓</Rotulo>
+        </div>
       </div>
 
       <h1 data-puna className="absolute inset-x-0 bottom-0 flex justify-center overflow-hidden leading-[0.78]" aria-label="Puna Studios">
         {"PUNA".split("").map((l, i) => (
-          <span key={i} data-letra aria-hidden="true" className="expandido inline-block text-[25.5vw] text-preto">
+          <span key={i} data-letra aria-hidden="true" className="expandido inline-block text-[length:var(--puna)] text-preto">
             {l}
           </span>
         ))}
