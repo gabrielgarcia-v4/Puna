@@ -29,7 +29,7 @@ A água brota da pedra, encontra caminho e chega na rua. Evitar vocabulário de 
 - `public/midia/`: clipes de 4s sem som e fotos de clientes.
 - `public/brand/`: arquivos da identidade antiga (não usados no site atual).
 
-## Pendências antes de publicar
+## Pendências
 
 - Confirmar com cada cliente se o nome e a imagem podem aparecer na seção Clientes.
 
@@ -43,6 +43,7 @@ npm run dev
 ## Publicação
 
 Hospedado na Vercel, conectado a este repositório: cada push na `main` publica sozinho.
-A versão 2 fica no branch `v2` e publica em v2.studiopuna.com (projeto `puna-v2` na Vercel).
+Desde 13/12/2026 a versão 2 é o site oficial; a anterior está na tag `site-v1`.
+O branch `v2` serve para testes e publica em puna-v2.vercel.app. v2.studiopuna.com redireciona para o oficial (`vercel.json`).
 `vercel.json` faz todos os endereços (ex.: `/clientes/bux-coffee`) abrirem o site, para as futuras páginas de cliente.
 Domínio comprado na Hostinger, apontado para a Vercel pelo DNS.
