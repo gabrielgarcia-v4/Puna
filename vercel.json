@@ -36,6 +36,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "v2.studiopuna.com"
+        }
+      ],
+      "destination": "https://www.studiopuna.com/",
+      "permanent": false
+    },
+    {
       "source": "/:caminho*",
       "has": [
         {
